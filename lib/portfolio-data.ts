@@ -10,6 +10,8 @@ export const CONTACT = {
     "Terbuka untuk peluang kerja sebagai Software Engineer dan kolaborasi proyek.",
   location: "Semarang, Indonesia",
   email: "m.hadid.2001@gmail.com",
+  website: "https://hadidwirsty.vercel.app/",
+  websiteLabel: "hadidwirsty.vercel.app",
   github: "https://github.com/hadidwirsty",
   linkedin: "https://linkedin.com/in/hadidwirsty",
   cv: "https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-CV-2026-ID.pdf",
@@ -18,12 +20,12 @@ export const CONTACT = {
 export interface HeroPhase {
   id: string
   step: string
+  chapter: string
   label: string
   title: string
   description: string
   image: string
   alt: string
-  telemetryTag: string
   videoSrc: string | null
 }
 
@@ -86,49 +88,49 @@ export const HERO_PHASES: HeroPhase[] = [
   {
     id: "koridor",
     step: "01",
+    chapter: "Bab 01",
     label: "Pantauan Koridor",
-    title: "Aliran data posisi bus dari simulasi hingga layar pengguna.",
+    title: "Satu bus, satu titik koordinat.",
     description:
-      "Dibangun dengan Go, PostgreSQL, MQTT, RabbitMQ, dan React. Seluruh rute, kendaraan, dan halte memakai data simulasi.",
+      "Dari simulasi posisi sampai layar pengguna, lewat Go, MQTT, RabbitMQ, dan React.",
     image: "/hero/videos/phase-01-poster.webp",
     alt: "Ilustrasi 3D bus transit biru-putih berangkat dari halte modern menuju jalur koridor layang",
-    telemetryTag: "B1234XYZ / MQTT QoS 1 / -6.2088, 106.8456",
     videoSrc: "/hero/videos/phase-01.mp4",
   },
   {
     id: "depot",
     step: "02",
-    label: "Pagar Geografis Depot 50 m",
-    title: "Deteksi masuk depot berbasis radius dan antrean pesan asinkron.",
+    chapter: "Bab 02",
+    label: "Pagar Geografis Depot",
+    title: "Batasnya lima puluh meter.",
     description:
-      "Setiap titik koordinat diperiksa terhadap pagar geografis (geofence) beradius 50 meter. Perubahan status luar ke dalam memicu kejadian masuk ke antrean RabbitMQ.",
+      "Melewati pagar geografis melahirkan satu kejadian yang menunggu di antrean RabbitMQ.",
     image: "/hero/videos/phase-02-poster.webp",
     alt: "Ilustrasi 3D bus transit gandeng berhenti di dalam area depot dengan garis pagar geografis biru menyala",
-    telemetryTag: "KEJADIAN geofence_entry / fleet.events -> geofence_alerts",
     videoSrc: "/hero/videos/phase-02.mp4",
   },
   {
     id: "halte",
     step: "03",
+    chapter: "Bab 03",
     label: "Aksesibilitas Halte",
-    title: "Informasi jalur tanpa tangga dan lift yang jelas per pintu masuk.",
+    title: "Pintu mana yang bisa saya lewati?",
     description:
-      "Membantu penumpang kursi roda, lansia, dan orang tua dengan kereta bayi memilih pintu halte berdasarkan observasi terbit yang dapat ditelusuri waktunya.",
+      "Informasi jalur tanpa tangga per pintu masuk, dari observasi yang dapat ditelusuri waktunya.",
     image: "/hero/videos/phase-03-poster.webp",
     alt: "Ilustrasi 3D halte transit modern dengan jalur landai tanpa tangga dan lift kaca menyala hangat",
-    telemetryTag: "Halte Latihan Merpati / Pintu Utara / Diamati 08.00 WIB",
     videoSrc: "/hero/videos/phase-03.mp4",
   },
   {
     id: "jaringan",
     step: "04",
+    chapter: "Bab 04",
     label: "Arsitektur Lima Repositori",
-    title: "Dua studi kasus terpisah, satu standar verifikasi lintas lapisan.",
+    title: "Lima repositori, satu jalur.",
     description:
-      "Setiap fitur diuji dari kueri PostgreSQL, kontrak REST API Go, hingga navigasi papan ketik di React dengan target rilis gratis.",
+      "Dua studi kasus, satu standar verifikasi: kueri PostgreSQL, kontrak REST API Go, hingga papan ketik di React.",
     image: "/hero/videos/phase-04-poster.webp",
     alt: "Ilustrasi 3D pandangan udara jaringan koridor layang dan simpul transit malam hari dengan bus melaju terpadu",
-    telemetryTag: "Go 1.26 / PostgreSQL 16 / Next.js & React 19",
     videoSrc: "/hero/videos/phase-04.mp4",
   },
 ]

@@ -7,6 +7,7 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react"
+import { MOTION_DURATION, REVEAL_EASE } from "@/components/motion/motion-config"
 import { TECH_LOGOS, TechLogoLockup } from "@/components/tech-logos"
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 768px)"
@@ -14,8 +15,8 @@ const DESKTOP_SLOTS = 5
 const MOBILE_SLOTS = 3
 const CYCLE_INTERVAL_MS = 2600
 const SLOT_STAGGER_S = 0.14
-const SWAP_DURATION_S = 0.45
-const SWAP_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+const SWAP_DURATION_S = MOTION_DURATION.medium
+const SWAP_EASE = REVEAL_EASE
 
 function subscribeDesktopMedia(onStoreChange: () => void) {
   const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY)
@@ -32,7 +33,7 @@ function getServerDesktopSnapshot() {
 }
 
 /**
- * In-place staggered logo blur carousel (5 slots desktop, 3 slots mobile).
+ * In-place staggered logo fade-slide carousel (5 slots desktop, 3 slots mobile).
  * Pauses automatically on hover, offscreen, hidden tab, or reduced motion.
  */
 export function TechMarquee() {
@@ -99,28 +100,19 @@ export function TechMarquee() {
         }
       }}
     >
-      <ul className="sr-only">
-        {TECH_LOGOS.map((logo) => (
-          <li key={logo.id}>{logo.name}</li>
-        ))}
-      </ul>
-
       {shouldReduceMotion ? (
-        <div
-          aria-hidden="true"
-          className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-5 px-4 sm:px-6 lg:px-8"
-        >
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-5 px-4 sm:px-6 lg:px-8">
           {TECH_LOGOS.map((logo) => (
-            <div key={logo.id} className="flex h-9 items-center justify-center">
+            <div
+              key={logo.id}
+              className="flex h-11 items-center justify-center"
+            >
               <TechLogoLockup item={logo} />
             </div>
           ))}
         </div>
       ) : (
-        <div
-          aria-hidden="true"
-          className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6 md:gap-8 lg:px-8"
-        >
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6 md:gap-8 lg:px-8">
           {Array.from({ length: slotCount }, (_, slotIndex) => {
             const logoIndex =
               (cycle * slotCount + slotIndex) % TECH_LOGOS.length
@@ -130,7 +122,7 @@ export function TechMarquee() {
             return (
               <div
                 key={slotIndex}
-                className={`relative h-10 min-w-0 flex-1 items-center justify-center overflow-visible ${
+                className={`relative h-11 min-w-0 flex-1 items-center justify-center overflow-visible ${
                   slotIndex >= MOBILE_SLOTS ? "hidden md:flex" : "flex"
                 }`}
               >

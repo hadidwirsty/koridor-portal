@@ -1,8 +1,9 @@
-import { ArrowUpRight, FileText, Mail, MapPin } from "lucide-react"
+import { ArrowUpRight, FileText, Globe, Mail, MapPin } from "lucide-react"
 
 import { ArmadaBlueprintSvg } from "@/components/koridor-blueprints"
 import { KoridorLogo } from "@/components/koridor-logo"
 import { Reveal } from "@/components/motion/reveal"
+import { GithubIcon, LinkedinIcon } from "@/components/social-icons"
 import { ThemeModeSwitch } from "@/components/theme-mode-switch"
 import { Separator } from "@/components/ui/separator"
 import { CONTACT, PORTFOLIO_REPOS, getRepoUrl } from "@/lib/portfolio-data"
@@ -20,8 +21,8 @@ const LINK_CLASS =
   "inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 /**
- * Site footer uniting structured navigation, repositories, and contact info
- * above a Koridor Armada wireframe bus elevation.
+ * Site footer uniting structured navigation, repositories, contact info,
+ * and a Koridor Armada wireframe bus elevation above the colophon bar.
  */
 export function SiteFooter() {
   return (
@@ -31,10 +32,7 @@ export function SiteFooter() {
           <div className="flex flex-col justify-between gap-8 pb-12 lg:flex-row lg:items-start">
             <div className="max-w-sm">
               <div className="flex items-center gap-2.5">
-                <KoridorLogo
-                  variant="outline"
-                  className="h-7 w-auto shrink-0"
-                />
+                <KoridorLogo className="h-7 w-auto shrink-0" />
                 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-foreground uppercase">
                   Koridor
                 </p>
@@ -124,6 +122,22 @@ export function SiteFooter() {
                   <span className="sr-only"> (buka di tab baru)</span>
                 </a>
               </li>
+              <li>
+                <a
+                  href={CONTACT.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS}
+                >
+                  <Globe className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{CONTACT.websiteLabel}</span>
+                  <ArrowUpRight
+                    className="size-3.5 shrink-0 opacity-70"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only"> (buka di tab baru)</span>
+                </a>
+              </li>
               <li className="flex items-start gap-2 pt-2.5 text-sm text-muted-foreground">
                 <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
@@ -139,6 +153,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className={LINK_CLASS}
                 >
+                  <GithubIcon className="size-4 shrink-0" />
                   <span>GitHub</span>
                   <ArrowUpRight
                     className="size-3.5 shrink-0"
@@ -152,6 +167,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className={LINK_CLASS}
                 >
+                  <LinkedinIcon className="size-4 shrink-0" />
                   <span>LinkedIn</span>
                   <ArrowUpRight
                     className="size-3.5 shrink-0"
@@ -164,16 +180,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <Separator className="mt-10" />
+        <div className="mt-12 lg:mt-16">
+          <ArmadaBlueprintSvg />
+        </div>
+
+        <Separator className="mt-6 sm:mt-8" />
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-6 font-mono text-xs text-muted-foreground">
           <span>2026 Koridor / {CONTACT.name}</span>
           <span>Data simulasi / Next.js + Tailwind CSS v4 + Motion</span>
           <ThemeModeSwitch placement="inline" />
-        </div>
-
-        <div className="mt-10 lg:mt-14">
-          <ArmadaBlueprintSvg />
         </div>
       </div>
     </footer>

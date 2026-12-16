@@ -4,9 +4,8 @@ import * as React from "react"
 import { ArrowUpRight, FileText } from "lucide-react"
 
 import { DioramaViewer } from "@/components/diorama-viewer"
-import { Reveal } from "@/components/motion/reveal"
-import { RevealHeading } from "@/components/motion/reveal-heading"
 import { TiltCard } from "@/components/motion/tilt-card"
+import { SectionHeader } from "@/components/section-header"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -37,24 +36,12 @@ export function ProjectSection() {
       className="bg-background py-20 text-foreground sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <div className="mb-4 flex items-center gap-3 font-mono text-xs">
-              <Badge className="h-auto rounded-md px-2.5 py-1 font-mono text-xs font-semibold">
-                01
-              </Badge>
-              <span className="tracking-wider text-muted-foreground uppercase">
-                Dua Aplikasi Portofolio
-              </span>
-            </div>
-            <RevealHeading
-              id="heading-aplikasi"
-              className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
-            >
-              {"Pilih peran yang ingin Anda pelajari."}
-            </RevealHeading>
-          </div>
-          <Reveal delay={0.08} className="lg:col-span-5">
+        <SectionHeader
+          sectionKey="aplikasi"
+          eyebrow="Dua Aplikasi Portofolio"
+          headingId="heading-aplikasi"
+          title="Pilih peran yang ingin Anda pelajari."
+          description={
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
               Kedua proyek menggunakan data simulasi dan dibangun dalam
               repositori antarmuka web serta layanan peladen Go terpisah. Saat
@@ -65,8 +52,8 @@ export function ProjectSection() {
               ; Anda dapat membaca rincian studi kasus dan mencoba papan
               simulasi di bawah.
             </p>
-          </Reveal>
-        </div>
+          }
+        />
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {PORTFOLIO_PROJECTS.map((project, idx) => (
@@ -101,7 +88,7 @@ export function ProjectSection() {
                 <p className="mt-1 text-base font-medium text-foreground">
                   {project.subtitle}
                 </p>
-                <p className="mt-2 font-mono text-xs text-primary dark:text-blue-400">
+                <p className="mt-2 font-mono text-xs text-primary-ink">
                   {project.role}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -134,7 +121,7 @@ export function ProjectSection() {
                     href={getRepoUrl(project.repos.frontend)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:text-blue-400"
+                    className="inline-flex min-h-11 items-center text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     Repositori antarmuka
                     <span className="sr-only"> (buka di tab baru)</span>
@@ -143,7 +130,7 @@ export function ProjectSection() {
                     href={getRepoUrl(project.repos.backend)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:text-blue-400"
+                    className="inline-flex min-h-11 items-center text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     Repositori peladen
                     <span className="sr-only"> (buka di tab baru)</span>
@@ -154,7 +141,7 @@ export function ProjectSection() {
                     type="button"
                     size="lg"
                     onClick={() => setSelectedProject(project)}
-                    className="min-h-11 gap-2 rounded-xl px-4"
+                    className="min-h-11 gap-2 px-4"
                   >
                     <FileText className="size-4" aria-hidden="true" />
                     <span>Lihat studi kasus</span>
@@ -165,7 +152,7 @@ export function ProjectSection() {
                       href={project.demoHref}
                       className={cn(
                         buttonVariants({ variant: "outline", size: "lg" }),
-                        "min-h-11 gap-2 rounded-xl px-4"
+                        "min-h-11 gap-2 px-4"
                       )}
                     >
                       <span>{project.demoLabel}</span>
@@ -196,7 +183,7 @@ export function ProjectSection() {
         {selectedProject && (
           <DialogContent className="max-h-[86svh] max-w-2xl gap-4 overflow-y-auto rounded-2xl border border-border bg-card p-5 text-card-foreground sm:max-w-2xl sm:p-6">
             <DialogHeader className="pr-10">
-              <p className="font-mono text-xs text-primary dark:text-blue-400">
+              <p className="font-mono text-xs text-primary-ink">
                 {selectedProject.code} / {selectedProject.statusLabel}
               </p>
               <DialogTitle className="text-xl font-semibold tracking-tight sm:text-2xl">
@@ -230,7 +217,7 @@ export function ProjectSection() {
                     key={item.layer}
                     className="rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-sm"
                   >
-                    <span className="font-mono text-xs font-semibold text-primary dark:text-blue-400">
+                    <span className="font-mono text-xs font-semibold text-primary-ink">
                       {item.layer}
                     </span>
                     <p className="mt-0.5 text-xs leading-relaxed text-foreground">
@@ -250,7 +237,7 @@ export function ProjectSection() {
                   href={getRepoUrl(selectedProject.repos.frontend)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary underline-offset-4 hover:underline dark:text-blue-400"
+                  className="text-primary-ink underline-offset-4 hover:underline"
                 >
                   {selectedProject.repos.frontend}
                   <span className="sr-only"> (buka di tab baru)</span>
@@ -260,7 +247,7 @@ export function ProjectSection() {
                   href={getRepoUrl(selectedProject.repos.backend)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary underline-offset-4 hover:underline dark:text-blue-400"
+                  className="text-primary-ink underline-offset-4 hover:underline"
                 >
                   {selectedProject.repos.backend}
                   <span className="sr-only"> (buka di tab baru)</span>
@@ -268,11 +255,7 @@ export function ProjectSection() {
               </div>
               <DialogClose
                 render={
-                  <Button
-                    type="button"
-                    size="lg"
-                    className="min-h-11 rounded-xl px-4"
-                  />
+                  <Button type="button" size="lg" className="min-h-11 px-4" />
                 }
               >
                 Tutup

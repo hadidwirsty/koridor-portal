@@ -4,11 +4,15 @@ import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 
 import { EvidenceBento } from "@/components/evidence-bento"
-import { REVEAL_EASE, REVEAL_VIEWPORT } from "@/components/motion/motion-config"
+import {
+  MOTION_DISTANCE,
+  MOTION_DURATION,
+  REVEAL_EASE,
+  REVEAL_VIEWPORT,
+} from "@/components/motion/motion-config"
 import { Reveal } from "@/components/motion/reveal"
-import { RevealHeading } from "@/components/motion/reveal-heading"
 import { PipelineStats, PipelineTrack } from "@/components/pipeline-progress"
-import { Badge } from "@/components/ui/badge"
+import { SectionHeader } from "@/components/section-header"
 import { Card } from "@/components/ui/card"
 import {
   Table,
@@ -52,22 +56,13 @@ export function ArchitectureSection() {
         className="bg-muted/40 py-20 text-foreground sm:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-4 flex items-center gap-3 font-mono text-xs">
-              <Badge className="h-auto rounded-md px-2.5 py-1 font-mono text-xs font-semibold">
-                03
-              </Badge>
-              <span className="tracking-wider text-muted-foreground uppercase">
-                Alur Data Lintas Lapisan
-              </span>
-            </div>
-            <RevealHeading
-              id="heading-alur"
-              className="text-3xl font-semibold tracking-tight sm:text-4xl"
-            >
-              {"Dari paket koordinat simulasi sampai layar pengguna."}
-            </RevealHeading>
-          </div>
+          <SectionHeader
+            sectionKey="alur"
+            eyebrow="Alur Data Lintas Lapisan"
+            headingId="heading-alur"
+            title="Dari paket koordinat simulasi sampai layar pengguna."
+            headingClassName="sm:text-4xl lg:text-4xl"
+          />
 
           <PipelineStats />
 
@@ -76,11 +71,15 @@ export function ArchitectureSection() {
               {PIPELINE_STEPS.map((item, idx) => (
                 <motion.li
                   key={item.step}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, y: MOTION_DISTANCE.md }
+                  }
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={REVEAL_VIEWPORT}
                   transition={{
-                    duration: shouldReduceMotion ? 0 : 0.4,
+                    duration: shouldReduceMotion ? 0 : MOTION_DURATION.medium,
                     delay: shouldReduceMotion ? 0 : idx * 0.06,
                     ease: REVEAL_EASE,
                   }}
@@ -88,7 +87,7 @@ export function ArchitectureSection() {
                 >
                   <Card className="relative flex h-full flex-col gap-0 rounded-2xl border border-border bg-card p-5 shadow-none ring-0">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-semibold text-primary dark:text-blue-400">
+                      <span className="font-mono text-xs font-semibold text-primary-ink">
                         TAHAP {item.step}
                       </span>
                       <span
@@ -117,31 +116,20 @@ export function ArchitectureSection() {
         className="bg-background py-20 text-foreground sm:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <div className="mb-4 flex items-center gap-3 font-mono text-xs">
-                <Badge className="h-auto rounded-md px-2.5 py-1 font-mono text-xs font-semibold">
-                  04
-                </Badge>
-                <span className="tracking-wider text-muted-foreground uppercase">
-                  Pembagian Lima Repositori
-                </span>
-              </div>
-              <RevealHeading
-                id="heading-arsitektur"
-                className="text-3xl font-semibold tracking-tight sm:text-4xl"
-              >
-                {"Tiga antarmuka publik, dua layanan Go, biaya rilis Rp0."}
-              </RevealHeading>
-            </div>
-            <Reveal delay={0.08} className="lg:col-span-5">
+          <SectionHeader
+            sectionKey="arsitektur"
+            eyebrow="Pembagian Lima Repositori"
+            headingId="heading-arsitektur"
+            title="Tiga antarmuka publik, dua layanan Go, biaya rilis Rp0."
+            headingClassName="sm:text-4xl lg:text-4xl"
+            description={
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                 Setiap aplikasi memiliki repositori dan basis data Neon terpisah
                 agar migrasi, data awal simulasi, dan pengujian ulang dari
                 README tetap mandiri.
               </p>
-            </Reveal>
-          </div>
+            }
+          />
 
           <EvidenceBento />
 
@@ -156,7 +144,7 @@ export function ArchitectureSection() {
                     href={getRepoUrl(row.repo)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex min-h-11 items-center font-mono text-xs break-all text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:text-blue-400"
+                    className="mt-1 inline-flex min-h-11 items-center font-mono text-xs break-all text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {row.repo}
                     <span className="sr-only"> (buka di tab baru)</span>
@@ -220,7 +208,7 @@ export function ArchitectureSection() {
                       <TableCell className="px-5 py-4 font-medium whitespace-normal text-foreground">
                         {row.product}
                       </TableCell>
-                      <TableCell className="px-5 py-4 font-mono text-xs text-primary dark:text-blue-400">
+                      <TableCell className="px-5 py-4 font-mono text-xs text-primary-ink">
                         <a
                           href={getRepoUrl(row.repo)}
                           target="_blank"

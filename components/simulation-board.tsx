@@ -3,9 +3,13 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
+import {
+  MOTION_DISTANCE,
+  MOTION_DURATION,
+} from "@/components/motion/motion-config"
 import { FleetMiniMap } from "@/components/fleet-mini-map"
 import { Reveal } from "@/components/motion/reveal"
-import { RevealHeading } from "@/components/motion/reveal-heading"
+import { SectionHeader } from "@/components/section-header"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -84,32 +88,20 @@ export function SimulationBoard() {
       className="bg-background py-20 text-foreground sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <div className="mb-4 flex items-center gap-3 font-mono text-xs">
-              <Badge className="h-auto rounded-md px-2.5 py-1 font-mono text-xs font-semibold">
-                02
-              </Badge>
-              <span className="tracking-wider text-muted-foreground uppercase">
-                Papan Status Simulasi
-              </span>
-            </div>
-            <RevealHeading
-              id="heading-simulasi"
-              className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
-            >
-              {"Uji langsung aturan data dari kedua studi kasus."}
-            </RevealHeading>
-          </div>
-          <Reveal delay={0.08} className="lg:col-span-5">
+        <SectionHeader
+          sectionKey="simulasi"
+          eyebrow="Papan Status Simulasi"
+          headingId="heading-simulasi"
+          title="Uji langsung aturan data dari kedua studi kasus."
+          description={
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
               Papan di bawah mengikuti skenario data contoh dari rancangan
               layanan Go dan kueri PostgreSQL. Geser garis waktu masing-masing
               studi kasus untuk melihat bagaimana penyaring riwayat dan urutan
               waktu pengamatan bekerja.
             </p>
-          </Reveal>
-        </div>
+          }
+        />
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Papan 1: Koridor Armada */}
@@ -117,7 +109,7 @@ export function SimulationBoard() {
             <Card className="h-full gap-0 rounded-2xl border border-border bg-card p-6 shadow-xs ring-0 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div>
-                  <p className="font-mono text-xs text-primary dark:text-blue-400">
+                  <p className="font-mono text-xs text-primary-ink">
                     ARMADA / DATA SIMULASI
                   </p>
                   <h3 className="mt-1 text-xl font-semibold text-foreground">
@@ -140,7 +132,7 @@ export function SimulationBoard() {
                   variant={armadaMode === "all" ? "default" : "outline"}
                   aria-pressed={armadaMode === "all"}
                   onClick={() => handleChangeArmadaMode("all")}
-                  className="min-h-11 rounded-xl px-4 font-mono text-xs"
+                  className="min-h-11 px-4 font-mono text-xs"
                 >
                   Semua titik (5)
                 </Button>
@@ -149,7 +141,7 @@ export function SimulationBoard() {
                   variant={armadaMode === "sample" ? "default" : "outline"}
                   aria-pressed={armadaMode === "sample"}
                   onClick={() => handleChangeArmadaMode("sample")}
-                  className="min-h-11 rounded-xl px-4 font-mono text-xs"
+                  className="min-h-11 px-4 font-mono text-xs"
                 >
                   Rentang contoh (20.50.58 s.d. 20.51.02)
                 </Button>
@@ -200,13 +192,15 @@ export function SimulationBoard() {
                             }
                             layout={shouldReduceMotion ? false : "position"}
                             transition={{
-                              duration: shouldReduceMotion ? 0 : 0.2,
+                              duration: shouldReduceMotion
+                                ? 0
+                                : MOTION_DURATION.fast,
                             }}
                             className={
                               isInspected
                                 ? "bg-primary/15"
                                 : point.inSampleRange
-                                  ? "bg-primary/[0.06]"
+                                  ? "bg-primary/6"
                                   : undefined
                             }
                           >
@@ -223,7 +217,7 @@ export function SimulationBoard() {
                               {point.inSampleRange ? (
                                 <Badge
                                   variant="outline"
-                                  className="h-auto rounded border-primary/40 bg-primary/15 px-2 py-0.5 text-[11px] text-primary dark:text-blue-200"
+                                  className="h-auto rounded border-primary/40 bg-primary/15 px-2 py-0.5 text-[11px] text-primary-ink"
                                 >
                                   Masuk rentang
                                 </Badge>
@@ -267,7 +261,7 @@ export function SimulationBoard() {
             <Card className="h-full gap-0 rounded-2xl border border-border bg-card p-6 shadow-xs ring-0 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div>
-                  <p className="font-mono text-xs text-primary dark:text-blue-400">
+                  <p className="font-mono text-xs text-primary-ink">
                     HALTE / DATA SIMULASI
                   </p>
                   <h3 className="mt-1 text-xl font-semibold text-foreground">
@@ -292,7 +286,7 @@ export function SimulationBoard() {
                     variant={halteStepIndex === index ? "default" : "outline"}
                     aria-pressed={halteStepIndex === index}
                     onClick={() => setHalteStepIndex(index)}
-                    className="min-h-11 rounded-xl px-3.5 font-mono text-xs"
+                    className="min-h-11 px-3.5 font-mono text-xs"
                   >
                     {step.title}
                   </Button>
@@ -307,7 +301,7 @@ export function SimulationBoard() {
                   >
                     Garis waktu observasi halte
                   </span>
-                  <span className="text-primary dark:text-blue-400">
+                  <span className="text-primary-ink">
                     Tahap {halteStepIndex + 1} / {HALTE_FIXTURE_TIMELINE.length}{" "}
                     · {halteStep.timeLabel}
                   </span>
@@ -334,11 +328,13 @@ export function SimulationBoard() {
                     <motion.div
                       key={`${halteStep.id}-${row.door}`}
                       initial={
-                        shouldReduceMotion ? false : { opacity: 0, y: 4 }
+                        shouldReduceMotion
+                          ? false
+                          : { opacity: 0, y: MOTION_DISTANCE.sm }
                       }
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: shouldReduceMotion ? 0 : 0.22,
+                        duration: shouldReduceMotion ? 0 : MOTION_DURATION.fast,
                       }}
                       className="rounded-xl border border-border bg-muted/50 p-4"
                     >

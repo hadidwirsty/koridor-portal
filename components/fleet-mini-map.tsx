@@ -143,7 +143,7 @@ export function FleetMiniMap({
           >
             Garis waktu titik GPS
           </span>
-          <span className="text-primary dark:text-blue-400">
+          <span className="text-primary-ink">
             {activePoint.timeWib} · {activePoint.latitude},{" "}
             {activePoint.longitude}
           </span>
