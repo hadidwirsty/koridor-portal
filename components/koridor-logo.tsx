@@ -5,27 +5,25 @@ import { cn } from "@/lib/utils"
 interface KoridorLogoProps {
   className?: string
   priority?: boolean
-  variant?: "default" | "outline"
+  tone?: "auto" | "light"
 }
 
 export function KoridorLogo({
-  className = "size-8",
+  className = "h-7 w-auto",
   priority = false,
-  variant = "default",
+  tone = "auto",
 }: KoridorLogoProps) {
-  const isOutline = variant === "outline"
-
   return (
     <Image
-      src={isOutline ? "/logo-outline.webp" : "/koridor-logo.webp"}
+      src="/logo-outline.webp"
       alt=""
-      width={isOutline ? 384 : 64}
-      height={isOutline ? 215 : 64}
+      width={384}
+      height={215}
       aria-hidden="true"
       priority={priority}
       className={cn(
         "object-contain",
-        isOutline ? "invert dark:invert-0" : "rounded-lg",
+        tone === "light" ? "" : "invert dark:invert-0",
         className
       )}
     />

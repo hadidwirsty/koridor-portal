@@ -3,7 +3,11 @@
 import * as React from "react"
 import { animate, useInView, useReducedMotion } from "motion/react"
 
-import { REVEAL_EASE } from "@/components/motion/motion-config"
+import {
+  MOTION_DURATION,
+  REVEAL_EASE,
+  REVEAL_VIEWPORT,
+} from "@/components/motion/motion-config"
 
 interface CountUpProps {
   value: number
@@ -12,7 +16,7 @@ interface CountUpProps {
 
 export function CountUp({ value, className }: CountUpProps) {
   const ref = React.useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: false, amount: 0.4 })
+  const isInView = useInView(ref, REVEAL_VIEWPORT)
   const shouldReduceMotion = useReducedMotion()
 
   React.useEffect(() => {
@@ -27,7 +31,7 @@ export function CountUp({ value, className }: CountUpProps) {
       return
     }
     const controls = animate(0, value, {
-      duration: 1.0,
+      duration: MOTION_DURATION.slow,
       ease: REVEAL_EASE,
       onUpdate: (latest) => {
         node.textContent = String(Math.round(latest))

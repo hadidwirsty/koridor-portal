@@ -8,7 +8,12 @@ import {
   useSpring,
 } from "motion/react"
 
-import { REVEAL_EASE, REVEAL_VIEWPORT } from "@/components/motion/motion-config"
+import {
+  MOTION_DISTANCE,
+  MOTION_DURATION,
+  REVEAL_EASE,
+  REVEAL_VIEWPORT,
+} from "@/components/motion/motion-config"
 
 interface TiltCardProps {
   children: React.ReactNode
@@ -52,11 +57,13 @@ export function TiltCard({ children, className, delay = 0 }: TiltCardProps) {
     <div style={shouldReduceMotion ? undefined : { perspective: 1200 }}>
       <motion.article
         data-slot="card"
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+        initial={
+          shouldReduceMotion ? false : { opacity: 0, y: MOTION_DISTANCE.md }
+        }
         whileInView={{ opacity: 1, y: 0 }}
         viewport={REVEAL_VIEWPORT}
         transition={{
-          duration: shouldReduceMotion ? 0 : 0.45,
+          duration: shouldReduceMotion ? 0 : MOTION_DURATION.medium,
           delay: shouldReduceMotion ? 0 : delay,
           ease: REVEAL_EASE,
         }}

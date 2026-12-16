@@ -4,6 +4,7 @@ import * as React from "react"
 import { motion, useInView, useReducedMotion } from "motion/react"
 
 import {
+  MOTION_DURATION,
   REVEAL_BLUEPRINT_VIEWPORT,
   REVEAL_EASE,
 } from "@/components/motion/motion-config"
@@ -133,7 +134,10 @@ export function HalteBlueprintSvg() {
   const isInView = useInView(ref, REVEAL_BLUEPRINT_VIEWPORT)
   const active = isInView || reduceMotion
 
-  const strokeDraw = (delay: number, duration = 0.85) => ({
+  const strokeDraw = (
+    delay: number,
+    duration: number = MOTION_DURATION.slow
+  ) => ({
     initial: reduceMotion
       ? { pathLength: 1, opacity: 1 }
       : { pathLength: 0, opacity: 0 },
@@ -461,7 +465,11 @@ export function ArmadaBlueprintSvg() {
           animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 4 }}
           transition={
             active
-              ? { duration: 0.55, delay: 0.55, ease: DRAW_EASE }
+              ? {
+                  duration: MOTION_DURATION.medium,
+                  delay: 0.55,
+                  ease: DRAW_EASE,
+                }
               : { duration: 0 }
           }
         >

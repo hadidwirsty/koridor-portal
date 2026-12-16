@@ -3,12 +3,15 @@
 import { motion, useReducedMotion } from "motion/react"
 
 import {
+  MOTION_DURATION,
   REVEAL_EASE,
   REVEAL_TEXT_VIEWPORT,
 } from "@/components/motion/motion-config"
 
 interface RevealHeadingProps {
   id?: string
+  as?: "h1" | "h2" | "h3"
+  mode?: "inView" | "immediate"
   className?: string
   children: string
 }
@@ -18,26 +21,40 @@ const WORD_VARIANTS = {
   visible: { y: 0, opacity: 1 },
 } as const
 
-export function RevealHeading({ id, className, children }: RevealHeadingProps) {
+export function RevealHeading({
+  id,
+  as = "h2",
+  mode = "inView",
+  className,
+  children,
+}: RevealHeadingProps) {
   const shouldReduceMotion = useReducedMotion()
   const words = children.split(" ")
+  const HeadingTag = as
 
   if (shouldReduceMotion) {
     return (
-      <h2 id={id} className={className}>
+      <HeadingTag id={id} className={className}>
         {children}
-      </h2>
+      </HeadingTag>
     )
   }
 
+  const triggerProps =
+    mode === "immediate"
+      ? { animate: "visible" as const }
+      : {
+          whileInView: "visible" as const,
+          viewport: REVEAL_TEXT_VIEWPORT,
+        }
+
   return (
-    <h2 id={id} className={className} aria-label={children}>
+    <HeadingTag id={id} className={className} aria-label={children}>
       <motion.span
         aria-hidden="true"
         className="inline"
         initial="hidden"
-        whileInView="visible"
-        viewport={REVEAL_TEXT_VIEWPORT}
+        {...triggerProps}
         transition={{ staggerChildren: 0.045 }}
       >
         {words.map((word, index) => (
@@ -48,7 +65,10 @@ export function RevealHeading({ id, className, children }: RevealHeadingProps) {
             <motion.span
               className="inline-block"
               variants={WORD_VARIANTS}
-              transition={{ duration: 0.5, ease: REVEAL_EASE }}
+              transition={{
+                duration: MOTION_DURATION.medium,
+                ease: REVEAL_EASE,
+              }}
             >
               {word}
               {index < words.length - 1 ? "\u00A0" : ""}
@@ -56,6 +76,6 @@ export function RevealHeading({ id, className, children }: RevealHeadingProps) {
           </span>
         ))}
       </motion.span>
-    </h2>
+    </HeadingTag>
   )
 }
