@@ -11,6 +11,7 @@ import {
   type NavKey,
 } from "@/components/nav/island-nav-config"
 import { ThemeModeSwitch } from "@/components/theme-mode-switch"
+import { isPlainLeftClick, navigateToHash } from "@/lib/smooth-scroll"
 
 interface MobileIslandNavProps {
   activeItem: NavItem
@@ -43,6 +44,7 @@ export function MobileIslandNav({
   const mobileCloseRef = React.useRef<HTMLButtonElement>(null)
   const mobileDialogRef = React.useRef<HTMLDivElement>(null)
   const restoreMobileFocus = React.useRef(false)
+  const pendingHashRef = React.useRef<string | null>(null)
 
   const mobileMenuVisible = isOpen && !isFooterVisible
   const ActiveIcon = activeItem.icon
@@ -65,6 +67,11 @@ export function MobileIslandNav({
       return () => {
         document.body.style.overflow = previousOverflow
       }
+    } else if (pendingHashRef.current) {
+      const targetHash = pendingHashRef.current
+      pendingHashRef.current = null
+      restoreMobileFocus.current = false
+      navigateToHash(targetHash)
     } else if (restoreMobileFocus.current) {
       restoreMobileFocus.current = false
       const target =
@@ -214,7 +221,12 @@ export function MobileIslandNav({
                       key={item.key}
                       href={item.href}
                       aria-current={isActive ? "location" : undefined}
-                      onClick={() => onSelectItem(item.key)}
+                      onClick={(event) => {
+                        if (!isPlainLeftClick(event)) return
+                        event.preventDefault()
+                        pendingHashRef.current = item.href
+                        onSelectItem(item.key)
+                      }}
                       className={`flex min-h-11 items-center gap-3.5 rounded-2xl px-4 py-3 font-mono text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                         isActive
                           ? "bg-primary font-semibold text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.6)] ring-1 ring-white/20 ring-inset"

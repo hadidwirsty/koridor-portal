@@ -3,9 +3,10 @@ import { ContactSection } from "@/components/contact-section"
 import { HeroShowcase } from "@/components/hero-showcase"
 import { Navbar } from "@/components/navbar"
 import { ProjectSection } from "@/components/project-section"
-import { ScrollProgress } from "@/components/motion/scroll-progress"
+import { RouteSpine } from "@/components/route-spine"
 import { SimulationBoard } from "@/components/simulation-board"
 import { SiteFooter } from "@/components/site-footer"
+import { SmoothScrollHandler } from "@/components/smooth-scroll-handler"
 import { TechMarquee } from "@/components/tech-marquee"
 
 export default function Page() {
@@ -17,7 +18,8 @@ export default function Page() {
       >
         Lewati ke konten utama
       </a>
-      <ScrollProgress />
+      <SmoothScrollHandler />
+      <RouteSpine />
       <Navbar />
       <main id="konten-utama">
         <HeroShowcase />

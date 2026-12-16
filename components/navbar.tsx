@@ -55,7 +55,6 @@ export function Navbar() {
       <header
         ref={headerRef}
         inert={isOffscreen}
-        suppressHydrationWarning
         className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3 will-change-transform sm:px-6 sm:pt-3.5 md:pt-4 lg:px-8"
       >
         <div className="mx-auto flex h-13 max-w-7xl items-center justify-between">
@@ -64,7 +63,11 @@ export function Navbar() {
             aria-label="Koridor, kembali ke beranda"
             className="pointer-events-auto inline-flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-white transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <KoridorLogo priority className="size-8 shrink-0 drop-shadow-sm" />
+            <KoridorLogo
+              tone="light"
+              priority
+              className="h-7 w-auto shrink-0 drop-shadow-sm"
+            />
             <span className="hidden font-mono text-sm font-semibold tracking-[0.18em] uppercase sm:inline">
               Koridor
             </span>

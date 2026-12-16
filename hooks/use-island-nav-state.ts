@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { NAV_ITEMS, type NavKey } from "@/components/nav/island-nav-config"
+import { useActiveSection } from "@/hooks/use-active-section"
 
 const SCROLL_CHANGE_DISTANCE = 24
 const DESKTOP_MEDIA_QUERY = "(min-width: 640px)"
@@ -39,7 +39,7 @@ export function useIslandNavState({
     () => true
   )
 
-  const [activeKey, setActiveKey] = React.useState<NavKey>("hero")
+  const [activeKey, setActiveKey] = useActiveSection()
   const [isScrollCompact, setIsScrollCompact] = React.useState(false)
   const [isFooterVisible, setIsFooterVisible] = React.useState(false)
   const onScrollCompactRef = React.useRef(onScrollCompact)
@@ -47,57 +47,6 @@ export function useIslandNavState({
   React.useEffect(() => {
     onScrollCompactRef.current = onScrollCompact
   }, [onScrollCompact])
-
-  // Lacak section aktif secara deterministik saat menggulir atau lompat hash
-  React.useEffect(() => {
-    let rafId: number | null = null
-
-    const updateActiveSection = () => {
-      const probeY = Math.min(window.innerHeight * 0.45, 360)
-      let currentKey: NavKey = "hero"
-
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.key)
-        if (!el) continue
-        const rect = el.getBoundingClientRect()
-        if (rect.top <= probeY) {
-          currentKey = item.key
-        }
-      }
-
-      const contactEl = document.getElementById("kontak")
-      if (contactEl) {
-        const contactRect = contactEl.getBoundingClientRect()
-        const isAtBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 160
-        if (isAtBottom || contactRect.top <= window.innerHeight * 0.65) {
-          currentKey = "kontak"
-        }
-      }
-
-      setActiveKey((prev) => (prev === currentKey ? prev : currentKey))
-    }
-
-    const scheduleUpdate = () => {
-      if (rafId !== null) return
-      rafId = window.requestAnimationFrame(() => {
-        rafId = null
-        updateActiveSection()
-      })
-    }
-
-    updateActiveSection()
-    window.addEventListener("scroll", scheduleUpdate, { passive: true })
-    window.addEventListener("resize", scheduleUpdate, { passive: true })
-    window.addEventListener("hashchange", scheduleUpdate)
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate)
-      window.removeEventListener("resize", scheduleUpdate)
-      window.removeEventListener("hashchange", scheduleUpdate)
-      if (rafId !== null) window.cancelAnimationFrame(rafId)
-    }
-  }, [])
 
   // Mode ringkas saat menggulir ke bawah
   React.useEffect(() => {

@@ -25,23 +25,32 @@ export const TAP_FEEDBACK =
   "motion-safe:transition-[background-color,color,scale] motion-safe:duration-150 motion-safe:active:scale-[0.97]"
 
 export const NAV_ITEMS = [
-  { key: "hero", href: "#hero", label: "Beranda", icon: BusFront },
+  { key: "hero", step: "00", href: "#hero", label: "Beranda", icon: BusFront },
   {
     key: "aplikasi",
+    step: "01",
     href: "#aplikasi",
     label: "Aplikasi",
     icon: LayoutDashboard,
   },
-  { key: "simulasi", href: "#simulasi", label: "Simulasi", icon: Radar },
-  { key: "alur", href: "#alur", label: "Alur", icon: Route },
+  {
+    key: "simulasi",
+    step: "02",
+    href: "#simulasi",
+    label: "Simulasi",
+    icon: Radar,
+  },
+  { key: "alur", step: "03", href: "#alur", label: "Alur", icon: Route },
   {
     key: "arsitektur",
+    step: "04",
     href: "#arsitektur",
     label: "Arsitektur",
     icon: Network,
   },
   {
     key: "kontak",
+    step: "05",
     href: "#kontak",
     label: "Kontak",
     icon: Mail,
@@ -50,3 +59,7 @@ export const NAV_ITEMS = [
 
 export type NavItem = (typeof NAV_ITEMS)[number]
 export type NavKey = NavItem["key"]
+
+export function getSectionStep(key: NavKey): string {
+  return NAV_ITEMS.find((item) => item.key === key)?.step ?? "00"
+}
