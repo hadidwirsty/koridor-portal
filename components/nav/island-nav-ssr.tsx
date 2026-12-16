@@ -1,0 +1,80 @@
+import {
+  NAV_ITEMS,
+  type NavItem,
+  type NavKey,
+} from "@/components/nav/island-nav-config"
+
+interface IslandNavSsrProps {
+  activeItem: NavItem
+  activeKey: NavKey
+}
+
+/** Shell statis sebelum hidrasi agar SSR bebas Motion layout pada subtree tersembunyi. */
+export function IslandNavSsr({ activeItem, activeKey }: IslandNavSsrProps) {
+  const ActiveIcon = activeItem.icon
+
+  return (
+    <>
+      <nav
+        aria-label="Navigasi utama seluler"
+        suppressHydrationWarning
+        className="fixed top-3 left-1/2 z-50 -translate-x-1/2 font-sans select-none sm:hidden"
+      >
+        <div className="flex w-max items-center gap-1.5 rounded-3xl border border-white/12 bg-zinc-950/90 p-1.5 text-zinc-300 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)] ring-1 ring-blue-500/20 backdrop-blur-xl">
+          <a
+            href={activeItem.href}
+            aria-current="location"
+            className="inline-flex min-h-9 items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-semibold tracking-tight text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 ring-inset"
+          >
+            <ActiveIcon
+              className="size-4 shrink-0 text-primary-foreground"
+              strokeWidth={1.9}
+              aria-hidden="true"
+            />
+            <span>{activeItem.label}</span>
+          </a>
+        </div>
+      </nav>
+
+      <nav
+        aria-label="Navigasi utama"
+        suppressHydrationWarning
+        className="fixed top-3.5 left-1/2 z-50 hidden -translate-x-1/2 font-sans select-none sm:flex md:top-4"
+      >
+        <div className="flex h-13 items-center gap-1.5 rounded-[26px] border border-white/12 bg-zinc-950/88 p-1.5 text-zinc-300 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)] ring-1 ring-blue-500/20 backdrop-blur-xl">
+          {NAV_ITEMS.map((item) => {
+            const isActive = item.key === activeKey
+            const Icon = item.icon
+            return (
+              <a
+                key={item.key}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                aria-label={item.label}
+                className={`inline-flex h-10 items-center justify-center rounded-full font-medium ${
+                  isActive
+                    ? "bg-primary px-4 text-[13px] font-semibold text-primary-foreground shadow-[0_6px_18px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 ring-inset"
+                    : "size-10 text-zinc-400"
+                }`}
+              >
+                <Icon
+                  className="size-4.5 shrink-0"
+                  strokeWidth={1.85}
+                  aria-hidden="true"
+                />
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="ml-2 font-mono tracking-tight whitespace-nowrap"
+                  >
+                    {item.label}
+                  </span>
+                )}
+              </a>
+            )
+          })}
+        </div>
+      </nav>
+    </>
+  )
+}
