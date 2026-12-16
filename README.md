@@ -7,6 +7,7 @@ Antarmuka utama (**Koridor**) untuk portofolio rekayasa fullstack sistem transpo
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router) & [React 19](https://react.dev/)
 - **Bahasa:** TypeScript (`strict`)
 - **Styling & UI:** Tailwind CSS v4, [shadcn/ui](https://ui.shadcn.com/) (`base-luma`, `@base-ui/react`), Lucide Icons
+- **Tipografi:** `Archivo` (heading), `Instrument Sans` (isi), `IBM Plex Mono` (data teknis) via `next/font/google`
 - **Tema, Animasi & 3D:** `next-themes`, `motion`, `@google/model-viewer`
 - **Tooling:** pnpm, ESLint 10 (`eslint-config-next`), Prettier 3
 
@@ -63,10 +64,10 @@ import { Button } from "@/components/ui/button"
 
 ```text
 ├── app/          # Layout, halaman utama, stylesheet global, dan ikon aplikasi
-├── components/   # Section halaman, navigasi, diorama 3D, animasi (motion/), dan primitif UI (ui/)
-├── hooks/        # Custom React hooks
-├── lib/          # Data simulasi & konfigurasi portofolio (portfolio-data.ts) serta utilitas (utils.ts)
-├── public/       # Aset statis teroptimasi (video/poster hero, model 3D GLB, logo)
+├── components/   # Section halaman, modul hero editorial, garis rute, navigasi (nav/), diorama 3D, animasi (motion/), dan primitif UI (ui/)
+├── hooks/        # Custom React hooks (use-active-section.ts, use-island-hover.ts, use-island-nav-state.ts)
+├── lib/          # Data simulasi & konfigurasi portofolio (portfolio-data.ts), smooth scroll (smooth-scroll.ts), serta utilitas (utils.ts)
+├── public/       # Aset statis teroptimasi (video/poster hero, ikon teknologi SVG, model 3D GLB, logo outline Koridor)
 ├── scripts/      # Skrip optimasi media dan generator diorama
 └── types/        # Deklarasi tipe TypeScript tambahan
 ```

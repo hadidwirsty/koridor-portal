@@ -29,17 +29,18 @@ Landing page portofolio sistem transportasi publik (**Koridor**) yang menampilka
 - `pnpm format` — Format kode (`prettier --write "**/*.{ts,tsx}"`)
 
 ## Directory Map
-- `app/` — Entry point App Router (`layout.tsx`, `page.tsx`, `globals.css`, ikon aplikasi)
-- `components/` — Section halaman, komponen navigasi, viewer 3D (`diorama-viewer.tsx`), animasi (`components/motion/`), dan primitif UI (`components/ui/`)
-- `lib/` — Data & tipe portofolio terpusat (`portfolio-data.ts`) serta utilitas (`utils.ts`)
-- `hooks/` — Custom React hooks
+- `app/` — Entry point App Router (`layout.tsx` dengan `Archivo` + `Instrument Sans` + `IBM Plex Mono`, `page.tsx`, `globals.css`, ikon aplikasi)
+- `components/` — Section halaman, header seksi (`section-header.tsx`), garis rute (`route-spine.tsx`), modul hero (`hero-*.tsx`), komponen navigasi (`components/nav/`), viewer 3D (`diorama-viewer.tsx`), animasi (`components/motion/`), dan primitif UI (`components/ui/`)
+- `lib/` — Data & tipe portofolio terpusat (`portfolio-data.ts`), utilitas smooth scroll (`smooth-scroll.ts`), serta utilitas (`utils.ts`)
+- `hooks/` — Custom React hooks (`use-active-section.ts`, `use-island-hover.ts`, `use-island-nav-state.ts`)
 - `types/` — Deklarasi tipe tambahan (termasuk JSX `<model-viewer>`)
-- `public/` — Aset statis teroptimasi (`hero/`, `projects/`, logo)
+- `public/` — Aset statis teroptimasi (`hero/`, `icons/`, `projects/`, `logo-outline.webp`)
 - `scripts/` — Utilitas persiapan aset media (`prepare-hero-video.sh`, `generate-dioramas-v3.mjs`)
 
 ## Conventions
 - **Formatting:** Ikuti `.prettierrc` (tanpa titik koma, kutip ganda, indentasi 2 spasi, `printWidth: 80`, urutan class Tailwind otomatis).
 - **Imports & Aliases:** Gunakan alias `@/*` untuk impor internal; gunakan `cn()` dari `@/lib/utils` untuk penggabungan className kondisional.
+- **Design & Motion Tokens:** Gunakan token tipografi (`--font-heading`, `--font-sans`, `--font-mono`), warna akses (`--primary-ink` / `text-primary-ink`), varian tombol `link`, serta token gerak terpusat di `components/motion/motion-config.ts`.
 - **UI Copywriting:** Seluruh teks antarmuka pengguna menggunakan Bahasa Indonesia yang konsisten (kecuali nama produk, teknologi, nama repo, dan identifier teknis).
 - **Accessibility & Motion:** Pertahankan skip-link (`#konten-utama`), navigasi keyboard, kontras tema terang/gelap, serta hormati `prefers-reduced-motion`.
 - **Environment:** Gunakan `NEXT_PUBLIC_SITE_URL` untuk `metadataBase` (fallback `http://localhost:3000`).
