@@ -1,19 +1,33 @@
-import { Button } from "@/components/ui/button"
+import { ArchitectureSection } from "@/components/architecture-section"
+import { ContactSection } from "@/components/contact-section"
+import { HeroShowcase } from "@/components/hero-showcase"
+import { Navbar } from "@/components/navbar"
+import { ProjectSection } from "@/components/project-section"
+import { ScrollProgress } from "@/components/motion/scroll-progress"
+import { SimulationBoard } from "@/components/simulation-board"
+import { SiteFooter } from "@/components/site-footer"
+import { TechMarquee } from "@/components/tech-marquee"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="relative min-h-svh bg-background text-foreground">
+      <a
+        href="#konten-utama"
+        className="sr-only rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-lg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:outline-2 focus:outline-offset-2 focus:outline-white"
+      >
+        Lewati ke konten utama
+      </a>
+      <ScrollProgress />
+      <Navbar />
+      <main id="konten-utama">
+        <HeroShowcase />
+        <TechMarquee />
+        <ProjectSection />
+        <SimulationBoard />
+        <ArchitectureSection />
+        <ContactSection />
+      </main>
+      <SiteFooter />
     </div>
   )
 }

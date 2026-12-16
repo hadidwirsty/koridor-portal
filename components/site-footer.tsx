@@ -1,0 +1,181 @@
+import { ArrowUpRight, FileText, Mail, MapPin } from "lucide-react"
+
+import { ArmadaBlueprintSvg } from "@/components/koridor-blueprints"
+import { KoridorLogo } from "@/components/koridor-logo"
+import { Reveal } from "@/components/motion/reveal"
+import { ThemeModeSwitch } from "@/components/theme-mode-switch"
+import { Separator } from "@/components/ui/separator"
+import { CONTACT, PORTFOLIO_REPOS, getRepoUrl } from "@/lib/portfolio-data"
+
+const FOOTER_NAV_LINKS = [
+  { label: "Beranda", href: "#hero" },
+  { label: "Aplikasi", href: "#aplikasi" },
+  { label: "Papan Simulasi", href: "#simulasi" },
+  { label: "Alur Data", href: "#alur" },
+  { label: "Arsitektur", href: "#arsitektur" },
+  { label: "Kontak", href: "#kontak" },
+] as const
+
+const LINK_CLASS =
+  "inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+
+/**
+ * Site footer uniting structured navigation, repositories, and contact info
+ * above a Koridor Armada wireframe bus elevation.
+ */
+export function SiteFooter() {
+  return (
+    <footer className="overflow-hidden border-t border-border bg-background pt-16 pb-8 text-muted-foreground sm:pt-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-8 pb-12 lg:flex-row lg:items-start">
+            <div className="max-w-sm">
+              <div className="flex items-center gap-2.5">
+                <KoridorLogo
+                  variant="outline"
+                  className="h-7 w-auto shrink-0"
+                />
+                <p className="font-mono text-xs font-semibold tracking-[0.18em] text-foreground uppercase">
+                  Koridor
+                </p>
+              </div>
+              <p className="mt-3 text-lg font-medium text-foreground">
+                {CONTACT.name}
+              </p>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
+                Software Engineer · Portofolio Sistem Transportasi
+              </p>
+            </div>
+
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+              Koridor merangkum dua studi kasus sistem transportasi publik, dari
+              aliran pantauan data posisi armada berbasis Go, MQTT, dan RabbitMQ
+              hingga panduan aksesibilitas halte. Seluruh rute, posisi bus, dan
+              status fasilitas adalah data simulasi.
+            </p>
+          </div>
+        </Reveal>
+
+        <Separator />
+
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[0.85fr_1.35fr_1.2fr]">
+          <div>
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+              Navigasi
+            </h2>
+            <nav aria-label="Navigasi kaki halaman" className="mt-3">
+              <ul className="space-y-0.5">
+                {FOOTER_NAV_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className={LINK_CLASS}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          <div>
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+              Repositori
+            </h2>
+            <ul className="mt-3 space-y-0.5">
+              {PORTFOLIO_REPOS.map((row) => (
+                <li key={row.repo}>
+                  <a
+                    href={getRepoUrl(row.repo)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${LINK_CLASS} font-mono text-xs sm:text-[13px]`}
+                  >
+                    <span className="truncate">{row.repo}</span>
+                    <ArrowUpRight
+                      className="size-3.5 shrink-0 opacity-70"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only"> (buka di tab baru)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="sm:col-span-2 lg:col-span-1">
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+              Hubungi Langsung
+            </h2>
+            <ul className="mt-3 space-y-1">
+              <li>
+                <a href={`mailto:${CONTACT.email}`} className={LINK_CLASS}>
+                  <Mail className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{CONTACT.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT.cv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS}
+                >
+                  <FileText className="size-4 shrink-0" aria-hidden="true" />
+                  <span>Unduh CV (PDF)</span>
+                  <span className="sr-only"> (buka di tab baru)</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-2 pt-2.5 text-sm text-muted-foreground">
+                <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {CONTACT.name}
+                  <br />
+                  {CONTACT.location}
+                </span>
+              </li>
+              <li className="flex flex-wrap gap-x-5 pt-1">
+                <a
+                  href={CONTACT.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS}
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight
+                    className="size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only"> (buka di tab baru)</span>
+                </a>
+                <a
+                  href={CONTACT.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS}
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight
+                    className="size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only"> (buka di tab baru)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <Separator className="mt-10" />
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 font-mono text-xs text-muted-foreground">
+          <span>2026 Koridor / {CONTACT.name}</span>
+          <span>Data simulasi / Next.js + Tailwind CSS v4 + Motion</span>
+          <ThemeModeSwitch placement="inline" />
+        </div>
+
+        <div className="mt-10 lg:mt-14">
+          <ArmadaBlueprintSvg />
+        </div>
+      </div>
+    </footer>
+  )
+}
