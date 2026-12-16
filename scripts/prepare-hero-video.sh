@@ -19,18 +19,20 @@ fi
 
 mkdir -p "$OUT_DIR"
 
-VF="scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720"
+VF="scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080"
 if [ "$REVERSE_FLAG" = "--reverse" ]; then
   VF="${VF},reverse"
 fi
 
-echo "Encoding web-optimized MP4 for phase ${PHASE} (mode=${REVERSE_FLAG:-normal})..."
+echo "Encoding web-optimized 1080p MP4 for phase ${PHASE} (mode=${REVERSE_FLAG:-normal})..."
 ffmpeg -y -v error -i "$VIDEO_PATH" \
   -an \
   -vf "$VF" \
   -c:v libx264 \
+  -profile:v high \
+  -level 4.1 \
   -preset slow \
-  -crf 27 \
+  -crf 24 \
   -pix_fmt yuv420p \
   -movflags +faststart \
   "$OUT_FILE"
