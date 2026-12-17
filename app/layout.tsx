@@ -51,7 +51,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Ilustrasi 3D halte transit modern dengan jalur bus khusus di bawah koridor layang",
+        alt: "Kartu pratinjau Koridor menampilkan judul Koridor Armada dan Koridor Halte beserta diorama 3D bus dan halte transit",
       },
     ],
   },
