@@ -200,7 +200,7 @@ export function DesktopIslandNav({
         pointerEvents: isFooterVisible ? "none" : "auto",
       }}
       transition={activeTransition}
-      className="fixed top-3.5 left-1/2 z-50 flex -translate-x-1/2 font-sans select-none md:top-4"
+      className="fixed top-[max(1rem,env(safe-area-inset-top))] left-1/2 z-50 flex -translate-x-1/2 font-sans select-none"
     >
       <motion.div
         animate={islandWidth !== null ? { width: islandWidth } : undefined}
@@ -346,7 +346,7 @@ export function DesktopIslandNav({
             aria-expanded={isDesktopExpanded}
             aria-label="Buka menu navigasi"
             title="Buka menu navigasi"
-            className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-blue-500/15 hover:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${TAP_FEEDBACK}`}
+            className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-blue-500/15 hover:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${TAP_FEEDBACK}`}
           >
             <MoreHorizontal className="size-4.5" aria-hidden="true" />
           </button>

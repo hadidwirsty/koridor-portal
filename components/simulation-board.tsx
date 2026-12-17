@@ -105,14 +105,14 @@ export function SimulationBoard() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Papan 1: Koridor Armada */}
-          <Reveal>
-            <Card className="h-full gap-0 rounded-2xl border border-border bg-card p-6 shadow-xs ring-0 sm:p-7">
+          <Reveal className="min-w-0">
+            <Card className="h-full p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div>
                   <p className="font-mono text-xs text-primary-ink">
                     ARMADA / DATA SIMULASI
                   </p>
-                  <h3 className="mt-1 text-xl font-semibold text-foreground">
+                  <h3 className="mt-1 font-heading text-xl font-semibold text-foreground">
                     Bus B1234XYZ (6 Mei 2024)
                   </h3>
                 </div>
@@ -141,7 +141,7 @@ export function SimulationBoard() {
                   variant={armadaMode === "sample" ? "default" : "outline"}
                   aria-pressed={armadaMode === "sample"}
                   onClick={() => handleChangeArmadaMode("sample")}
-                  className="min-h-11 px-4 font-mono text-xs"
+                  className="h-auto min-h-11 px-4 py-2.5 text-left font-mono text-xs whitespace-normal"
                 >
                   Rentang contoh (20.50.58 s.d. 20.51.02)
                 </Button>
@@ -257,14 +257,14 @@ export function SimulationBoard() {
           </Reveal>
 
           {/* Papan 2: Koridor Halte */}
-          <Reveal delay={0.08}>
-            <Card className="h-full gap-0 rounded-2xl border border-border bg-card p-6 shadow-xs ring-0 sm:p-7">
+          <Reveal delay={0.08} className="min-w-0">
+            <Card className="h-full p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div>
                   <p className="font-mono text-xs text-primary-ink">
                     HALTE / DATA SIMULASI
                   </p>
-                  <h3 className="mt-1 text-xl font-semibold text-foreground">
+                  <h3 className="mt-1 font-heading text-xl font-semibold text-foreground">
                     Halte Latihan Merpati
                   </h3>
                 </div>
@@ -306,7 +306,7 @@ export function SimulationBoard() {
                     · {halteStep.timeLabel}
                   </span>
                 </div>
-                <div className="mt-2 flex min-h-9 items-center">
+                <div className="mt-2 flex min-h-11 items-center">
                   <Slider
                     min={0}
                     max={HALTE_FIXTURE_TIMELINE.length - 1}

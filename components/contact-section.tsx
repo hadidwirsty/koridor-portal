@@ -49,7 +49,7 @@ export function ContactSection() {
           />
 
           <Reveal delay={0.12} className="lg:col-span-5">
-            <Card className="gap-0 rounded-2xl border border-border bg-card p-5 shadow-xs ring-0 sm:p-6">
+            <Card className="p-5 sm:p-6">
               <div className="flex items-center gap-2 pb-3 font-mono text-[11px] text-muted-foreground">
                 <span className="inline-flex items-center gap-2 text-foreground">
                   <span

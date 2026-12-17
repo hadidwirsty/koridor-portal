@@ -20,7 +20,7 @@ const emptySubscribe = () => () => {}
 interface ThemeModeSwitchProps {
   /** `overlay` dipakai di atas latar gelap; `default` mengikuti token tema. */
   variant?: "overlay" | "default"
-  /** `header` membuka kapsul ke bawah di layar sempit dan ke kiri di `sm:`; `inline` selalu membuka ke kiri. */
+  /** `header` membuka kapsul ke bawah di layar sempit dan ke kiri mulai `md:`; `inline` selalu membuka ke kiri. */
   placement?: "header" | "inline"
   className?: string
 }
@@ -147,7 +147,7 @@ export function ThemeModeSwitch({
   const isOverlay = variant === "overlay"
   const popoverPositionClass =
     placement === "header"
-      ? "top-full right-0 mt-1.5 origin-top-right sm:top-1/2 sm:right-full sm:mt-0 sm:mr-2 sm:-translate-y-1/2 sm:origin-right"
+      ? "top-full right-0 mt-1.5 origin-top-right md:top-1/2 md:right-full md:mt-0 md:mr-2 md:-translate-y-1/2 md:origin-right"
       : "top-1/2 right-full mr-2 -translate-y-1/2 origin-right"
 
   return (
@@ -172,7 +172,12 @@ export function ThemeModeSwitch({
         aria-expanded={isOpen}
         aria-label={`Pilih tema tampilan (saat ini: ${activeOption.label})`}
         title={`Tema: ${activeOption.label}`}
-        className="group grid size-11 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className={cn(
+          "group grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2",
+          isOverlay
+            ? "focus-visible:outline-blue-400"
+            : "focus-visible:outline-ring"
+        )}
       >
         <span
           className={cn(
@@ -256,7 +261,10 @@ export function ThemeModeSwitch({
                     onClick={() => handleSelect(option.value)}
                     onKeyDown={(event) => handleOptionKeyDown(event, index)}
                     className={cn(
-                      "relative z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary any-pointer-coarse:size-11",
+                      "relative z-10 inline-flex size-9 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 any-pointer-coarse:size-11",
+                      isOverlay
+                        ? "focus-visible:outline-blue-400"
+                        : "focus-visible:outline-ring",
                       isActive
                         ? "text-primary-foreground"
                         : isOverlay

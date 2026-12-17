@@ -67,7 +67,7 @@ export function ArchitectureSection() {
           <PipelineStats />
 
           <PipelineTrack>
-            <ol className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {PIPELINE_STEPS.map((item, idx) => (
                 <motion.li
                   key={item.step}
@@ -85,7 +85,7 @@ export function ArchitectureSection() {
                   }}
                   className="min-w-0"
                 >
-                  <Card className="relative flex h-full flex-col gap-0 rounded-2xl border border-border bg-card p-5 shadow-none ring-0">
+                  <Card className="relative h-full p-5 shadow-none">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-semibold text-primary-ink">
                         TAHAP {item.step}
@@ -95,7 +95,7 @@ export function ArchitectureSection() {
                         className="h-1 w-8 rounded-full bg-primary/30"
                       />
                     </div>
-                    <h3 className="mt-4 text-base font-semibold text-card-foreground">
+                    <h3 className="mt-4 font-heading text-base font-semibold text-card-foreground">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -136,7 +136,7 @@ export function ArchitectureSection() {
           <ul className="mt-10 grid gap-3 md:hidden">
             {PORTFOLIO_REPOS.map((row) => (
               <li key={row.repo}>
-                <Card className="gap-0 rounded-2xl border border-border bg-card p-4 shadow-none ring-0">
+                <Card className="p-4 shadow-none">
                   <p className="text-sm font-medium text-foreground">
                     {row.product}
                   </p>
@@ -181,7 +181,7 @@ export function ArchitectureSection() {
           </ul>
 
           <Reveal className="mt-10 hidden md:block">
-            <Card className="gap-0 overflow-hidden rounded-2xl border border-border bg-card py-0 shadow-none ring-0">
+            <Card className="shadow-none">
               <Table className="min-w-160 text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border bg-muted/50 font-mono text-xs hover:bg-muted/50">

@@ -24,10 +24,7 @@ export function PipelineStats() {
   return (
     <dl className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
       {PIPELINE_STATS.map((stat) => (
-        <Card
-          key={stat.label}
-          className="gap-0 rounded-xl border border-border bg-card px-4 py-3 shadow-none ring-0"
-        >
+        <Card key={stat.label} className="rounded-xl px-4 py-3 shadow-none">
           <dd className="font-mono text-2xl font-semibold text-foreground">
             <CountUp value={stat.value} />
             {stat.unit}
@@ -53,7 +50,7 @@ export function PipelineTrack({ children }: { children: React.ReactNode }) {
   return (
     <div ref={ref}>
       {!shouldReduceMotion && (
-        <div aria-hidden="true" className="relative mt-12 hidden h-2 lg:block">
+        <div aria-hidden="true" className="relative mt-12 hidden h-2 xl:block">
           <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-border" />
           <motion.div
             style={{ scaleX: progress }}

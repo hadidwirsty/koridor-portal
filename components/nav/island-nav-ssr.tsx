@@ -18,13 +18,13 @@ export function IslandNavSsr({ activeItem, activeKey }: IslandNavSsrProps) {
       <nav
         aria-label="Navigasi utama seluler"
         suppressHydrationWarning
-        className="fixed top-3 left-1/2 z-50 -translate-x-1/2 font-sans select-none sm:hidden"
+        className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 -translate-x-1/2 font-sans select-none md:hidden"
       >
-        <div className="flex w-max items-center gap-1.5 rounded-3xl border border-white/12 bg-zinc-950/90 p-1.5 text-zinc-300 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)] ring-1 ring-blue-500/20 backdrop-blur-xl">
+        <div className="flex w-max items-center gap-1.5 rounded-[24px] border border-white/12 bg-zinc-950/90 p-1.5 text-zinc-300 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)] ring-1 ring-blue-500/20 backdrop-blur-xl">
           <a
             href={activeItem.href}
             aria-current="location"
-            className="inline-flex min-h-9 items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-semibold tracking-tight text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 ring-inset"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-semibold tracking-tight text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 ring-inset"
           >
             <ActiveIcon
               className="size-4 shrink-0 text-primary-foreground"
@@ -39,7 +39,7 @@ export function IslandNavSsr({ activeItem, activeKey }: IslandNavSsrProps) {
       <nav
         aria-label="Navigasi utama"
         suppressHydrationWarning
-        className="fixed top-3.5 left-1/2 z-50 hidden -translate-x-1/2 font-sans select-none sm:flex md:top-4"
+        className="fixed top-[max(1rem,env(safe-area-inset-top))] left-1/2 z-50 hidden -translate-x-1/2 font-sans select-none md:flex"
       >
         <div className="flex h-13 items-center gap-1.5 rounded-[26px] border border-white/12 bg-zinc-950/88 p-1.5 text-zinc-300 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)] ring-1 ring-blue-500/20 backdrop-blur-xl">
           {NAV_ITEMS.map((item) => {

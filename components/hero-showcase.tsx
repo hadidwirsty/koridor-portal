@@ -16,6 +16,21 @@ import { HERO_PHASES } from "@/lib/portfolio-data"
 
 const emptySubscribe = () => () => {}
 const END_THRESHOLD_SECONDS = 0.12
+const SHORT_VIEWPORT_QUERY = "(max-height: 540px)"
+
+function subscribeShortViewport(onStoreChange: () => void) {
+  const mediaQuery = window.matchMedia(SHORT_VIEWPORT_QUERY)
+  mediaQuery.addEventListener("change", onStoreChange)
+  return () => mediaQuery.removeEventListener("change", onStoreChange)
+}
+
+function getShortViewportSnapshot() {
+  return window.matchMedia(SHORT_VIEWPORT_QUERY).matches
+}
+
+function getServerShortViewportSnapshot() {
+  return false
+}
 
 export function HeroShowcase() {
   const mounted = React.useSyncExternalStore(
@@ -29,6 +44,12 @@ export function HeroShowcase() {
   const lastScrollPhaseRef = React.useRef(0)
   const advancedFromRef = React.useRef<number | null>(null)
   const shouldReduceMotion = useReducedMotion() ?? false
+  const isShortViewport = React.useSyncExternalStore(
+    subscribeShortViewport,
+    getShortViewportSnapshot,
+    getServerShortViewportSnapshot
+  )
+  const isScrollStoryActive = !shouldReduceMotion && !isShortViewport
   const isHeroInView = useInView(containerRef, { amount: "some" })
 
   const [activeIndex, setActiveIndex] = React.useState(0)
@@ -43,7 +64,7 @@ export function HeroShowcase() {
 
   // Gulir manual hanya mengganti bab saat melintasi batas bab agar tidak bentrok dengan auto-loop
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (shouldReduceMotion) return
+    if (!isScrollStoryActive) return
     const nextScrollPhase = Math.min(
       HERO_PHASES.length - 1,
       Math.floor(Math.max(0, latest) * HERO_PHASES.length)
@@ -203,10 +224,10 @@ export function HeroShowcase() {
       className={
         shouldReduceMotion
           ? "relative bg-zinc-950 text-white"
-          : "relative h-[300vh] bg-zinc-950 text-white"
+          : "relative h-[300vh] bg-zinc-950 text-white [@media(max-height:540px)]:h-auto"
       }
     >
-      <div className="sticky top-0 flex min-h-svh w-full flex-col justify-between overflow-hidden">
+      <div className="sticky top-0 flex min-h-svh w-full flex-col justify-between overflow-hidden [@media(max-height:540px)]:static">
         <HeroVideoLayer
           activeIndex={activeIndex}
           scrollYProgress={scrollYProgress}
@@ -232,6 +253,7 @@ export function HeroShowcase() {
           activeIndex={activeIndex}
           videoProgress={videoProgress}
           shouldReduceMotion={shouldReduceMotion}
+          isScrollStoryActive={isScrollStoryActive}
           tabRefs={tabRefs}
           onSelectPhase={handleSelectPhase}
           onTabKeyDown={handleTabKeyDown}

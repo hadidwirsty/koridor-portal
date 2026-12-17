@@ -93,6 +93,7 @@ interface HeroChapterRailProps {
   activeIndex: number
   videoProgress: MotionValue<number>
   shouldReduceMotion: boolean
+  isScrollStoryActive: boolean
   tabRefs: React.RefObject<Array<HTMLButtonElement | null>>
   onSelectPhase: (index: number) => void
   onTabKeyDown: (
@@ -105,12 +106,13 @@ export function HeroChapterRail({
   activeIndex,
   videoProgress,
   shouldReduceMotion,
+  isScrollStoryActive,
   tabRefs,
   onSelectPhase,
   onTabKeyDown,
 }: HeroChapterRailProps) {
   return (
-    <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-4 sm:px-6 sm:pb-6 lg:px-8">
+    <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:px-8">
       <div
         role="tablist"
         aria-label="Pilih bab cerita transportasi"
@@ -140,9 +142,9 @@ export function HeroChapterRail({
           className="inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
         >
           <span>
-            {shouldReduceMotion
-              ? "Ke daftar aplikasi"
-              : `Gulir untuk ${HERO_PHASES.length} bab`}
+            {isScrollStoryActive
+              ? `Gulir untuk ${HERO_PHASES.length} bab`
+              : "Ke daftar aplikasi"}
           </span>
           <ArrowDown className="size-3.5" aria-hidden="true" />
         </a>

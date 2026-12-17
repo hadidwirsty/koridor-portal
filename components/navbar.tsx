@@ -55,20 +55,20 @@ export function Navbar() {
       <header
         ref={headerRef}
         inert={isOffscreen}
-        className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3 will-change-transform sm:px-6 sm:pt-3.5 md:pt-4 lg:px-8"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] will-change-transform sm:px-6 sm:pt-[max(0.875rem,env(safe-area-inset-top))] md:pt-[max(1rem,env(safe-area-inset-top))] lg:px-8"
       >
         <div className="mx-auto flex h-13 max-w-7xl items-center justify-between">
           <a
             href="#hero"
             aria-label="Koridor, kembali ke beranda"
-            className="pointer-events-auto inline-flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-white transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="pointer-events-auto inline-flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-white transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
           >
             <KoridorLogo
               tone="light"
               priority
               className="h-7 w-auto shrink-0 drop-shadow-sm"
             />
-            <span className="hidden font-mono text-sm font-semibold tracking-[0.18em] uppercase sm:inline">
+            <span className="hidden font-mono text-sm font-semibold tracking-[0.18em] uppercase md:inline">
               Koridor
             </span>
           </a>

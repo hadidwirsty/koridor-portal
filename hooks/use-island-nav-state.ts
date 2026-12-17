@@ -5,7 +5,7 @@ import * as React from "react"
 import { useActiveSection } from "@/hooks/use-active-section"
 
 const SCROLL_CHANGE_DISTANCE = 24
-const DESKTOP_MEDIA_QUERY = "(min-width: 640px)"
+const DESKTOP_MEDIA_QUERY = "(min-width: 768px)"
 
 const emptySubscribe = () => () => {}
 

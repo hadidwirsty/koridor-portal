@@ -18,7 +18,7 @@ const FOOTER_NAV_LINKS = [
 ] as const
 
 const LINK_CLASS =
-  "inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  "inline-flex min-h-11 max-w-full items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 /**
  * Site footer uniting structured navigation, repositories, contact info,
@@ -74,13 +74,13 @@ export function SiteFooter() {
             </nav>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
               Repositori
             </h2>
             <ul className="mt-3 space-y-0.5">
               {PORTFOLIO_REPOS.map((row) => (
-                <li key={row.repo}>
+                <li key={row.repo} className="min-w-0">
                   <a
                     href={getRepoUrl(row.repo)}
                     target="_blank"
@@ -99,15 +99,15 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
             <h2 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
               Hubungi Langsung
             </h2>
             <ul className="mt-3 space-y-1">
-              <li>
+              <li className="min-w-0">
                 <a href={`mailto:${CONTACT.email}`} className={LINK_CLASS}>
                   <Mail className="size-4 shrink-0" aria-hidden="true" />
-                  <span>{CONTACT.email}</span>
+                  <span className="break-all">{CONTACT.email}</span>
                 </a>
               </li>
               <li>
@@ -189,7 +189,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-6 font-mono text-xs text-muted-foreground">
           <span>2026 Koridor / {CONTACT.name}</span>
           <span>Data simulasi / Next.js + Tailwind CSS v4 + Motion</span>
-          <ThemeModeSwitch placement="inline" />
+          <ThemeModeSwitch placement="inline" className="ml-auto" />
         </div>
       </div>
     </footer>

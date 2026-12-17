@@ -87,7 +87,7 @@ export function DioramaViewer({
           />
 
           <div className="pointer-events-none absolute bottom-1 left-1 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-zinc-950/95 px-2 py-1 font-mono text-[11px] text-zinc-200">
-            <Rotate3d className="size-3.5 text-primary" aria-hidden="true" />
+            <Rotate3d className="size-3.5 text-blue-400" aria-hidden="true" />
             <span>Geser 360°</span>
           </div>
 
@@ -104,7 +104,7 @@ export function DioramaViewer({
                   : "Jeda putar otomatis model 3D"
               }
               title={isRotationPaused ? "Putar otomatis" : "Jeda putar"}
-              className="absolute right-1 bottom-1 min-h-9 gap-1.5 rounded-lg border-white/15 bg-zinc-950/95 px-2.5 font-mono text-[11px] text-zinc-100 hover:bg-zinc-900 hover:text-white dark:bg-zinc-950/95 dark:hover:bg-zinc-900"
+              className="absolute right-1 bottom-1 min-h-11 gap-1.5 rounded-lg border-white/15 bg-zinc-950/95 px-3 font-mono text-[11px] text-zinc-100 hover:bg-zinc-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 dark:bg-zinc-950/95 dark:hover:bg-zinc-900"
             >
               {isRotationPaused ? (
                 <>

@@ -10,30 +10,39 @@ import {
 import { MOTION_DURATION, REVEAL_EASE } from "@/components/motion/motion-config"
 import { TECH_LOGOS, TechLogoLockup } from "@/components/tech-logos"
 
-const DESKTOP_MEDIA_QUERY = "(min-width: 768px)"
+const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)"
+const TABLET_MEDIA_QUERY = "(min-width: 480px)"
 const DESKTOP_SLOTS = 5
-const MOBILE_SLOTS = 3
+const TABLET_SLOTS = 3
+const COMPACT_SLOTS = 2
 const CYCLE_INTERVAL_MS = 2600
 const SLOT_STAGGER_S = 0.14
 const SWAP_DURATION_S = MOTION_DURATION.medium
 const SWAP_EASE = REVEAL_EASE
 
-function subscribeDesktopMedia(onStoreChange: () => void) {
-  const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY)
-  mediaQuery.addEventListener("change", onStoreChange)
-  return () => mediaQuery.removeEventListener("change", onStoreChange)
+function subscribeSlotCount(onStoreChange: () => void) {
+  const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY)
+  const tabletQuery = window.matchMedia(TABLET_MEDIA_QUERY)
+  desktopQuery.addEventListener("change", onStoreChange)
+  tabletQuery.addEventListener("change", onStoreChange)
+  return () => {
+    desktopQuery.removeEventListener("change", onStoreChange)
+    tabletQuery.removeEventListener("change", onStoreChange)
+  }
 }
 
-function getDesktopSnapshot() {
-  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches
+function getSlotCountSnapshot() {
+  if (window.matchMedia(DESKTOP_MEDIA_QUERY).matches) return DESKTOP_SLOTS
+  if (window.matchMedia(TABLET_MEDIA_QUERY).matches) return TABLET_SLOTS
+  return COMPACT_SLOTS
 }
 
-function getServerDesktopSnapshot() {
-  return true
+function getServerSlotCountSnapshot() {
+  return DESKTOP_SLOTS
 }
 
 /**
- * In-place staggered logo fade-slide carousel (5 slots desktop, 3 slots mobile).
+ * In-place staggered logo fade-slide carousel (5 slots desktop, 3 tablet, 2 compact mobile).
  * Pauses automatically on hover, offscreen, hidden tab, or reduced motion.
  */
 export function TechMarquee() {
@@ -41,10 +50,10 @@ export function TechMarquee() {
   const sectionRef = React.useRef<HTMLElement>(null)
   const shouldReduceMotion = useReducedMotion()
   const isInView = useInView(sectionRef, { amount: "some" })
-  const isDesktop = React.useSyncExternalStore(
-    subscribeDesktopMedia,
-    getDesktopSnapshot,
-    getServerDesktopSnapshot
+  const slotCount = React.useSyncExternalStore(
+    subscribeSlotCount,
+    getSlotCountSnapshot,
+    getServerSlotCountSnapshot
   )
 
   // 2. Local state
@@ -54,7 +63,6 @@ export function TechMarquee() {
   const [isDocumentHidden, setIsDocumentHidden] = React.useState(false)
 
   // 3. Derived state
-  const slotCount = isDesktop ? DESKTOP_SLOTS : MOBILE_SLOTS
   const shouldAnimate =
     !shouldReduceMotion &&
     isInView &&
@@ -123,7 +131,11 @@ export function TechMarquee() {
               <div
                 key={slotIndex}
                 className={`relative h-11 min-w-0 flex-1 items-center justify-center overflow-visible ${
-                  slotIndex >= MOBILE_SLOTS ? "hidden md:flex" : "flex"
+                  slotIndex >= TABLET_SLOTS
+                    ? "hidden lg:flex"
+                    : slotIndex >= COMPACT_SLOTS
+                      ? "hidden min-[480px]:flex"
+                      : "flex"
                 }`}
               >
                 <AnimatePresence initial={false}>

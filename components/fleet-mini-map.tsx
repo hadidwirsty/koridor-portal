@@ -148,7 +148,7 @@ export function FleetMiniMap({
             {activePoint.longitude}
           </span>
         </div>
-        <div className="mt-2 flex min-h-9 items-center">
+        <div className="mt-2 flex min-h-11 items-center">
           <Slider
             min={0}
             max={Math.max(0, visiblePoints.length - 1)}

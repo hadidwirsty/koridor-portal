@@ -42,14 +42,14 @@ export function EvidenceBento() {
             }}
             className={item.spanClass}
           >
-            <Card className="h-full gap-0 rounded-2xl border border-border bg-card p-6 shadow-none ring-0 transition-colors hover:border-primary/40">
+            <Card className="h-full p-6 shadow-none transition-colors hover:border-primary/40">
               <p className="font-mono text-[11px] font-semibold text-primary-ink">
                 {item.tag}
               </p>
               <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 {item.metric}
               </p>
-              <h4 className="mt-2 text-base font-semibold text-card-foreground">
+              <h4 className="mt-2 font-heading text-base font-semibold text-card-foreground">
                 {item.title}
               </h4>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">

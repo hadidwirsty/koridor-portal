@@ -154,7 +154,7 @@ export function TechLogoLockup({ item }: { item: TechLogoItem }) {
       rel="noopener noreferrer"
       aria-label={`Buka situs resmi ${item.name} di tab baru`}
       title={item.name}
-      className="group/slot inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-lg px-2 py-1 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2.5 sm:px-2.5"
+      className="group/slot inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-lg px-2 py-1 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-2.5 sm:px-2.5"
     >
       <Image
         src={item.iconSrc}

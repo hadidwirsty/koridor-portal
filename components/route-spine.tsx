@@ -6,7 +6,7 @@ import { NAV_ITEMS } from "@/components/nav/island-nav-config"
 import { useActiveSection } from "@/hooks/use-active-section"
 
 /**
- * Garis rute vertikal dekoratif pada layar desktop (>= lg) yang sinkron
+ * Garis rute vertikal dekoratif pada layar desktop (>= xl) yang sinkron
  * dengan penanda navigasi dan memvisualisasikan progres gulir halaman.
  */
 export function RouteSpine() {
@@ -22,7 +22,7 @@ export function RouteSpine() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-1/2 left-3 z-30 hidden -translate-y-1/2 flex-col items-center select-none lg:flex xl:left-5"
+      className="pointer-events-none fixed top-1/2 left-3 z-30 hidden -translate-y-1/2 flex-col items-center select-none xl:left-5 xl:flex"
     >
       <div className="relative flex h-56 flex-col items-center justify-between">
         <div className="absolute inset-y-1 left-1/2 w-px -translate-x-1/2 bg-border" />

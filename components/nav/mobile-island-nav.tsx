@@ -139,7 +139,7 @@ export function MobileIslandNav({
           pointerEvents: isFooterVisible ? "none" : "auto",
         }}
         transition={activeTransition}
-        className="fixed top-3 left-1/2 z-50 -translate-x-1/2 font-sans select-none"
+        className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 -translate-x-1/2 font-sans select-none"
       >
         <div
           style={{ borderRadius: 24 }}
@@ -152,7 +152,7 @@ export function MobileIslandNav({
                 type="button"
                 onClick={() => openMenu("pill")}
                 aria-expanded={mobileMenuVisible}
-                className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-semibold tracking-tight text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 transition-colors ring-inset hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${TAP_FEEDBACK}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-semibold tracking-tight text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 transition-colors ring-inset hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${TAP_FEEDBACK}`}
               >
                 <ActiveIcon
                   className="size-4 shrink-0 text-primary-foreground"
@@ -169,7 +169,7 @@ export function MobileIslandNav({
                 aria-label="Buka menu navigasi"
                 aria-expanded={mobileMenuVisible}
                 title="Buka menu navigasi"
-                className={`inline-flex size-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-blue-500/15 hover:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${TAP_FEEDBACK}`}
+                className={`inline-flex size-11 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-blue-500/15 hover:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${TAP_FEEDBACK}`}
               >
                 <svg
                   width="16"
@@ -196,7 +196,7 @@ export function MobileIslandNav({
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={contentTransition}
-              className="max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-sm overflow-y-auto overscroll-contain p-4"
+              className="max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))] w-[calc(100vw-1.5rem)] max-w-sm overflow-y-auto overscroll-contain p-4"
             >
               <div className="flex items-center justify-end pb-2.5">
                 <button
@@ -205,7 +205,7 @@ export function MobileIslandNav({
                   onClick={closeWithFocus}
                   aria-label="Tutup menu navigasi"
                   title="Tutup menu navigasi"
-                  className={`inline-flex size-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-blue-500/15 hover:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${TAP_FEEDBACK}`}
+                  className={`inline-flex size-11 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-blue-500/15 hover:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${TAP_FEEDBACK}`}
                 >
                   <X className="size-4.5" aria-hidden="true" />
                 </button>
@@ -227,7 +227,7 @@ export function MobileIslandNav({
                         pendingHashRef.current = item.href
                         onSelectItem(item.key)
                       }}
-                      className={`flex min-h-11 items-center gap-3.5 rounded-2xl px-4 py-3 font-mono text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      className={`flex min-h-11 items-center gap-3.5 rounded-2xl px-4 py-3 font-mono text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                         isActive
                           ? "bg-primary font-semibold text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.6)] ring-1 ring-white/20 ring-inset"
                           : "text-zinc-400 hover:bg-blue-500/10 hover:text-blue-100"

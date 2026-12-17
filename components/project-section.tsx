@@ -82,7 +82,7 @@ export function ProjectSection() {
                   alt={project.miniatureAlt}
                 />
 
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-card-foreground sm:text-3xl">
+                <h3 className="mt-6 font-heading text-2xl font-semibold tracking-tight text-card-foreground sm:text-3xl">
                   {project.name}
                 </h3>
                 <p className="mt-1 text-base font-medium text-foreground">
@@ -181,8 +181,8 @@ export function ProjectSection() {
         }}
       >
         {selectedProject && (
-          <DialogContent className="max-h-[86svh] max-w-2xl gap-4 overflow-y-auto rounded-2xl border border-border bg-card p-5 text-card-foreground sm:max-w-2xl sm:p-6">
-            <DialogHeader className="pr-10">
+          <DialogContent className="max-h-[86svh] gap-4 overflow-y-auto p-5 sm:max-w-[min(42rem,calc(100%-2rem))] sm:p-6">
+            <DialogHeader className="pr-12">
               <p className="font-mono text-xs text-primary-ink">
                 {selectedProject.code} / {selectedProject.statusLabel}
               </p>
@@ -230,24 +230,24 @@ export function ProjectSection() {
 
             <Separator />
 
-            <DialogFooter className="items-center justify-between gap-3 sm:justify-between">
-              <div className="font-mono text-xs text-muted-foreground">
-                Repositori:{" "}
+            <DialogFooter className="items-stretch justify-between gap-3 sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
+                <span>Repositori:</span>
                 <a
                   href={getRepoUrl(selectedProject.repos.frontend)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary-ink underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center rounded-md break-all text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {selectedProject.repos.frontend}
                   <span className="sr-only"> (buka di tab baru)</span>
-                </a>{" "}
-                &amp;{" "}
+                </a>
+                <span aria-hidden="true">&amp;</span>
                 <a
                   href={getRepoUrl(selectedProject.repos.backend)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary-ink underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center rounded-md break-all text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {selectedProject.repos.backend}
                   <span className="sr-only"> (buka di tab baru)</span>
