@@ -20,14 +20,14 @@ export function IslandNavSsr({ activeItem, activeKey }: IslandNavSsrProps) {
         suppressHydrationWarning
         className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 -translate-x-1/2 font-sans select-none md:hidden"
       >
-        <div className="flex w-max items-center gap-1.5 rounded-[24px] border border-white/12 bg-zinc-950/90 p-1.5 text-zinc-300 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)] ring-1 ring-blue-500/20 backdrop-blur-xl">
+        <div className="flex w-max items-center gap-1 rounded-[20px] border border-white/12 bg-zinc-950/90 p-1 text-zinc-300 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)] ring-1 ring-blue-500/20 backdrop-blur-xl">
           <a
             href={activeItem.href}
             aria-current="location"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-semibold tracking-tight text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 ring-inset"
+            className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3 font-mono text-[11px] font-semibold tracking-tight text-primary-foreground shadow-[0_6px_16px_-4px_rgba(37,99,235,0.65)] ring-1 ring-white/20 ring-inset before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']"
           >
             <ActiveIcon
-              className="size-4 shrink-0 text-primary-foreground"
+              className="size-3.5 shrink-0 text-primary-foreground"
               strokeWidth={1.9}
               aria-hidden="true"
             />

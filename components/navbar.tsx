@@ -57,7 +57,7 @@ export function Navbar() {
         inert={isOffscreen}
         className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] will-change-transform sm:px-6 sm:pt-[max(0.875rem,env(safe-area-inset-top))] md:pt-[max(1rem,env(safe-area-inset-top))] lg:px-8"
       >
-        <div className="mx-auto flex h-13 max-w-7xl items-center justify-between">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between md:h-13">
           <a
             href="#hero"
             aria-label="Koridor, kembali ke beranda"
@@ -66,7 +66,7 @@ export function Navbar() {
             <KoridorLogo
               tone="light"
               priority
-              className="h-7 w-auto shrink-0 drop-shadow-sm"
+              className="h-6 w-auto shrink-0 drop-shadow-sm md:h-7"
             />
             <span className="hidden font-mono text-sm font-semibold tracking-[0.18em] uppercase md:inline">
               Koridor
