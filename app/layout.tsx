@@ -47,11 +47,11 @@ export const metadata: Metadata = {
     locale: "id_ID",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-koridor.jpg",
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Kartu pratinjau Koridor menampilkan judul Koridor Armada dan Koridor Halte beserta diorama 3D bus dan halte transit",
+        alt: "Kartu pratinjau Koridor menampilkan judul Koridor Armada dan Koridor Halte, tombol Lihat Studi Kasus, serta diorama 3D bus dan halte transit",
       },
     ],
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description:
       "Studi kasus Software Engineer untuk Koridor Armada dan Koridor Halte berbasis data simulasi.",
-    images: ["/og-image.jpg"],
+    images: ["/og-koridor.jpg"],
   },
 }
 
@@ -105,7 +105,7 @@ const jsonLd = {
       author: {
         "@id": `${siteUrl}/#person`,
       },
-      primaryImageOfPage: `${siteUrl}/og-image.jpg`,
+      primaryImageOfPage: `${siteUrl}/og-koridor.jpg`,
     },
   ],
 }
