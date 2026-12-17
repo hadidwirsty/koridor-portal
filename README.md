@@ -2,6 +2,8 @@
 
 Antarmuka utama (**Koridor**) untuk portofolio rekayasa fullstack sistem transportasi publik oleh Muhammad Hadid Wiransetyo. Halaman ini menyajikan dua studi kasus berbasis data simulasi: **Koridor Armada** (Dasbor Armada Bus) dan **Koridor Halte** (Panduan Akses Halte), lengkap dengan papan simulasi interaktif, diorama 3D, dan ringkasan arsitektur.
 
+**Demo langsung:** [koridor.vercel.app](https://koridor.vercel.app)
+
 ## Tech Stack
 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router) & [React 19](https://react.dev/)
@@ -31,7 +33,7 @@ Buka [http://localhost:3000](http://localhost:3000) di browser.
 
 | Variabel | Wajib | Default | Deskripsi |
 | --- | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Tidak | `http://localhost:3000` | URL dasar untuk metadata Open Graph & Twitter (`metadataBase` di `app/layout.tsx`) |
+| `NEXT_PUBLIC_SITE_URL` | Tidak | `http://localhost:3000` | URL dasar untuk metadata Open Graph, Twitter, canonical, `robots.txt`, dan `sitemap.xml` |
 
 Buat file `.env.local` bila perlu mengatur nilai lokal (file `.env*` sudah dikecualikan di `.gitignore`).
 

@@ -4,6 +4,11 @@ export function getRepoUrl(repo: string) {
   return `https://github.com/${GITHUB_OWNER}/${repo}`
 }
 
+export function getSiteUrl(): string {
+  const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+  return (rawUrl || "http://localhost:3000").replace(/\/+$/, "")
+}
+
 export const CONTACT = {
   name: "Muhammad Hadid Wiransetyo",
   headline:
