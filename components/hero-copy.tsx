@@ -26,8 +26,8 @@ export function HeroCopy({
       <p className="font-mono text-xs text-zinc-400">
         Muhammad Hadid Wiransetyo · Software Engineer
       </p>
-      <h1 className="mt-1.5 text-sm font-medium text-zinc-200 sm:text-base">
-        Koridor: sistem transportasi publik, dari simulasi hingga antarmuka.
+      <h1 className="mt-1 text-sm font-medium text-zinc-200 sm:mt-1.5 sm:text-base">
+        Koridor: studi kasus sistem transportasi publik.
       </h1>
 
       <p className="sr-only" aria-live="polite">
@@ -38,7 +38,7 @@ export function HeroCopy({
         id="hero-phase-panel"
         role="tabpanel"
         aria-labelledby={`hero-tab-${activePhase.id}`}
-        className="mt-5 min-h-40 sm:mt-6 sm:min-h-48"
+        className="mt-3.5 min-h-32 sm:mt-4 sm:min-h-36 lg:mt-5 lg:min-h-40"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -62,24 +62,24 @@ export function HeroCopy({
             <RevealHeading
               as="h2"
               mode="immediate"
-              className="mt-3 font-heading text-3xl leading-[1.06] font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+              className="mt-2.5 font-heading text-3xl leading-[1.06] font-semibold tracking-tight text-white sm:mt-3 sm:text-5xl lg:text-[3.5rem]"
             >
               {activePhase.title}
             </RevealHeading>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
               {activePhase.description}
             </p>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8 sm:gap-6">
-        <Magnetic>
+      <div className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 lg:mt-6">
+        <Magnetic className="w-full sm:w-auto">
           <a
             href="#aplikasi"
             className={cn(
               buttonVariants({ variant: "default", size: "lg" }),
-              "min-h-12"
+              "min-h-11 w-full justify-center sm:min-h-12 sm:w-auto"
             )}
           >
             <span>Lihat Dua Aplikasi</span>
@@ -90,7 +90,7 @@ export function HeroCopy({
           href="#simulasi"
           className={cn(
             buttonVariants({ variant: "link", size: "lg" }),
-            "min-h-11 px-1 text-zinc-200 hover:text-white"
+            "min-h-11 w-full justify-center border border-white/15 px-4 text-zinc-200 hover:border-white/30 hover:text-white sm:w-auto sm:border-0 sm:px-1"
           )}
         >
           Coba Papan Simulasi

@@ -238,10 +238,10 @@ export function HeroShowcase() {
         />
 
         {/* Spacer untuk header atas; membiarkan ruang video bagian atas tetap terbuka */}
-        <div className="h-20 shrink-0 sm:h-24" />
+        <div className="h-14 shrink-0 sm:h-18" />
 
         {/* Teks editorial bab ditempatkan di kiri-bawah agar video utama tetap dominan */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-end px-4 pb-6 sm:px-6 sm:pb-10 lg:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-end px-4 pb-4 sm:px-6 sm:pb-6 lg:px-8 lg:pb-8">
           <HeroCopy
             activePhase={activePhase}
             announcement={announcement}

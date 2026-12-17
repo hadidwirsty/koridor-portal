@@ -15,18 +15,17 @@ export function EvidenceBento() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <div className="mt-10">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+    <div className="mt-6 lg:mt-8">
+      <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-mono text-xs font-semibold text-muted-foreground">
-          Fakta Teknis Terverifikasi Saat Ini
+          Ringkasan Teknis
         </h3>
         <p className="font-mono text-xs text-muted-foreground">
-          Catatan hasil uji otomatis akan ditambahkan setelah layanan peladen
-          diisi.
+          Uji otomatis ditambahkan setelah layanan peladen terhubung.
         </p>
       </div>
 
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-12">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
         {EVIDENCE_FACTS.map((item, index) => (
           <motion.li
             key={item.title}
@@ -42,17 +41,17 @@ export function EvidenceBento() {
             }}
             className={item.spanClass}
           >
-            <Card className="h-full p-6 shadow-none transition-colors hover:border-primary/40">
+            <Card className="h-full p-4 shadow-none transition-colors hover:border-primary/40 lg:p-5">
               <p className="font-mono text-[11px] font-semibold text-primary-ink">
                 {item.tag}
               </p>
-              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              <p className="mt-1.5 font-mono text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {item.metric}
               </p>
-              <h4 className="mt-2 font-heading text-base font-semibold text-card-foreground">
+              <h4 className="mt-1.5 font-heading text-base font-semibold text-card-foreground">
                 {item.title}
               </h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                 {item.detail}
               </p>
             </Card>

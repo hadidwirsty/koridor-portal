@@ -26,10 +26,10 @@ const LINK_CLASS =
  */
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t border-border bg-background pt-16 pb-8 text-muted-foreground sm:pt-20">
+    <footer className="overflow-hidden border-t border-border bg-background pt-10 pb-6 text-muted-foreground sm:pt-12 lg:pt-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-8 pb-12 lg:flex-row lg:items-start">
+          <div className="flex flex-col justify-between gap-5 pb-6 sm:gap-6 md:flex-row md:items-start lg:pb-8">
             <div className="max-w-sm">
               <div className="flex items-center gap-2.5">
                 <KoridorLogo className="h-7 w-auto shrink-0" />
@@ -37,7 +37,7 @@ export function SiteFooter() {
                   Koridor
                 </p>
               </div>
-              <p className="mt-3 text-lg font-medium text-foreground">
+              <p className="mt-2.5 text-lg font-medium text-foreground sm:mt-3">
                 {CONTACT.name}
               </p>
               <p className="mt-1 font-mono text-xs text-muted-foreground">
@@ -46,23 +46,22 @@ export function SiteFooter() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Koridor merangkum dua studi kasus sistem transportasi publik, dari
-              aliran pantauan data posisi armada berbasis Go, MQTT, dan RabbitMQ
-              hingga panduan aksesibilitas halte. Seluruh rute, posisi bus, dan
-              status fasilitas adalah data simulasi.
+              Dua studi kasus sistem transportasi publik berbasis Go, MQTT,
+              RabbitMQ, dan React. Seluruh rute, posisi bus, dan status halte
+              adalah data simulasi.
             </p>
           </div>
         </Reveal>
 
         <Separator />
 
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[0.85fr_1.35fr_1.2fr]">
+        <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-6 sm:mt-7 sm:grid-cols-2 md:grid-cols-[0.75fr_1.35fr_1.15fr] lg:mt-8 lg:grid-cols-[0.85fr_1.35fr_1.2fr] lg:gap-x-8">
           <div>
             <h2 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
               Navigasi
             </h2>
-            <nav aria-label="Navigasi kaki halaman" className="mt-3">
-              <ul className="space-y-0.5">
+            <nav aria-label="Navigasi kaki halaman" className="mt-2.5 sm:mt-3">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 sm:grid-cols-1">
                 {FOOTER_NAV_LINKS.map((item) => (
                   <li key={item.href}>
                     <a href={item.href} className={LINK_CLASS}>
@@ -99,7 +98,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+          <div className="min-w-0 sm:col-span-2 md:col-span-1">
             <h2 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
               Hubungi Langsung
             </h2>
@@ -180,15 +179,15 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 lg:mt-16">
+        <div className="mt-6 sm:mt-8 lg:mt-10">
           <ArmadaBlueprintSvg />
         </div>
 
-        <Separator className="mt-6 sm:mt-8" />
+        <Separator className="mt-4 sm:mt-5 lg:mt-6" />
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 font-mono text-xs text-muted-foreground">
-          <span>2026 Koridor / {CONTACT.name}</span>
-          <span>Data simulasi / Next.js + Tailwind CSS v4 + Motion</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 font-mono text-[11px] text-muted-foreground sm:gap-4 sm:pt-5 sm:text-xs">
+          <span className="wrap-break-word">2026 Koridor / {CONTACT.name}</span>
+          <span>Data simulasi · Next.js + Motion</span>
           <ThemeModeSwitch placement="inline" className="ml-auto" />
         </div>
       </div>

@@ -85,38 +85,34 @@ export function SimulationBoard() {
     <section
       id="simulasi"
       aria-labelledby="heading-simulasi"
-      className="bg-background py-20 text-foreground sm:py-28"
+      className="bg-background py-12 text-foreground sm:py-14 lg:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           sectionKey="simulasi"
-          eyebrow="Papan Status Simulasi"
+          eyebrow="Papan Simulasi"
           headingId="heading-simulasi"
-          title="Uji langsung aturan data dari kedua studi kasus."
+          title="Uji aturan data kedua aplikasi."
           description={
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Papan di bawah mengikuti skenario data contoh dari rancangan
-              layanan Go dan kueri PostgreSQL. Geser garis waktu masing-masing
-              studi kasus untuk melihat bagaimana penyaring riwayat dan urutan
-              waktu pengamatan bekerja.
+              Geser garis waktu untuk melihat penyaring riwayat GPS dan urutan
+              observasi halte.
             </p>
           }
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:gap-6 lg:grid-cols-2">
           {/* Papan 1: Koridor Armada */}
           <Reveal className="min-w-0">
-            <Card className="h-full p-6 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <Card className="h-full p-4 sm:p-5 lg:p-6">
+              <div className="flex flex-col gap-3 border-b border-border pb-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <div>
-                  <p className="font-mono text-xs text-primary-ink">
-                    ARMADA / DATA SIMULASI
-                  </p>
+                  <p className="font-mono text-xs text-primary-ink">ARMADA</p>
                   <h3 className="mt-1 font-heading text-xl font-semibold text-foreground">
                     Bus B1234XYZ (6 Mei 2024)
                   </h3>
                 </div>
-                <div className="rounded-lg border border-primary/40 bg-muted/50 px-3 py-2 text-right font-mono">
+                <div className="w-full rounded-lg border border-primary/40 bg-muted/50 px-3 py-2 text-left font-mono sm:w-auto sm:text-right">
                   <p className="text-[11px] text-muted-foreground">
                     POSISI TERAKHIR
                   </p>
@@ -126,13 +122,13 @@ export function SimulationBoard() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
                 <Button
                   type="button"
                   variant={armadaMode === "all" ? "default" : "outline"}
                   aria-pressed={armadaMode === "all"}
                   onClick={() => handleChangeArmadaMode("all")}
-                  className="min-h-11 px-4 font-mono text-xs"
+                  className="h-auto min-h-11 w-full justify-center px-3.5 py-2.5 font-mono text-xs whitespace-normal sm:w-auto"
                 >
                   Semua titik (5)
                 </Button>
@@ -141,9 +137,9 @@ export function SimulationBoard() {
                   variant={armadaMode === "sample" ? "default" : "outline"}
                   aria-pressed={armadaMode === "sample"}
                   onClick={() => handleChangeArmadaMode("sample")}
-                  className="h-auto min-h-11 px-4 py-2.5 text-left font-mono text-xs whitespace-normal"
+                  className="h-auto min-h-11 w-full justify-center px-3.5 py-2.5 text-center font-mono text-xs whitespace-normal sm:w-auto"
                 >
-                  Rentang contoh (20.50.58 s.d. 20.51.02)
+                  Rentang 20.50.58 - 20.51.02
                 </Button>
               </div>
 
@@ -247,28 +243,26 @@ export function SimulationBoard() {
 
               <p
                 aria-live="polite"
-                className="mt-4 rounded-xl border border-border bg-muted/50 p-3.5 text-xs leading-relaxed text-muted-foreground"
+                className="mt-3.5 rounded-xl border border-border bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground"
               >
                 {armadaMode === "sample"
-                  ? "Riwayat tersaring menjadi 3 titik dan berakhir pukul 20.51.02 WIB, sedangkan kartu posisi terakhir tetap 20.51.04 WIB karena titik akses /location membaca sampel terbaru tanpa batas penyaring."
-                  : "Menampilkan 5 titik kronologis lengkap dari 20.50.56 sampai 20.51.04 WIB. Pilih Rentang contoh untuk membandingkan /history dan /location."}
+                  ? "Tersaring 3 titik (s.d. 20.51.02 WIB); posisi terakhir tetap 20.51.04 WIB."
+                  : "Menampilkan 5 titik (20.50.56 - 20.51.04 WIB). Pilih rentang untuk membandingkan /history dan /location."}
               </p>
             </Card>
           </Reveal>
 
           {/* Papan 2: Koridor Halte */}
           <Reveal delay={0.08} className="min-w-0">
-            <Card className="h-full p-6 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <Card className="h-full p-4 sm:p-5 lg:p-6">
+              <div className="flex flex-col gap-3 border-b border-border pb-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <div>
-                  <p className="font-mono text-xs text-primary-ink">
-                    HALTE / DATA SIMULASI
-                  </p>
+                  <p className="font-mono text-xs text-primary-ink">HALTE</p>
                   <h3 className="mt-1 font-heading text-xl font-semibold text-foreground">
                     Halte Latihan Merpati
                   </h3>
                 </div>
-                <div className="rounded-lg border border-border bg-muted/50 px-3 py-2 text-right font-mono">
+                <div className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2 text-left font-mono sm:w-auto sm:text-right">
                   <p className="text-[11px] text-muted-foreground">
                     ATURAN PILIH
                   </p>
@@ -278,7 +272,7 @@ export function SimulationBoard() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
                 {HALTE_FIXTURE_TIMELINE.map((step, index) => (
                   <Button
                     key={step.id}
@@ -286,7 +280,7 @@ export function SimulationBoard() {
                     variant={halteStepIndex === index ? "default" : "outline"}
                     aria-pressed={halteStepIndex === index}
                     onClick={() => setHalteStepIndex(index)}
-                    className="min-h-11 px-3.5 font-mono text-xs"
+                    className="h-auto min-h-11 w-full justify-center px-3.5 py-2.5 font-mono text-xs whitespace-normal sm:w-auto"
                   >
                     {step.title}
                   </Button>
@@ -321,7 +315,7 @@ export function SimulationBoard() {
                 </div>
               </div>
 
-              <div className="mt-5 space-y-3">
+              <div className="mt-4 space-y-2.5">
                 {halteStep.rows.map((row) => {
                   const statusStyle = getHalteStatusStyle(row.status)
                   return (
@@ -336,7 +330,7 @@ export function SimulationBoard() {
                       transition={{
                         duration: shouldReduceMotion ? 0 : MOTION_DURATION.fast,
                       }}
-                      className="rounded-xl border border-border bg-muted/50 p-4"
+                      className="rounded-xl border border-border bg-muted/50 p-3.5 sm:p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-xs font-semibold text-foreground">
@@ -344,11 +338,11 @@ export function SimulationBoard() {
                         </span>
                         <Badge
                           variant="outline"
-                          className={`h-auto gap-1.5 rounded-md px-2.5 py-1 font-mono text-xs font-medium ${statusStyle.badge}`}
+                          className={`h-auto max-w-full gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] font-medium whitespace-normal sm:text-xs ${statusStyle.badge}`}
                         >
                           <span
                             aria-hidden="true"
-                            className={`size-1.5 rounded-full ${statusStyle.dot}`}
+                            className={`size-1.5 shrink-0 rounded-full ${statusStyle.dot}`}
                           />
                           <span>{row.status}</span>
                         </Badge>

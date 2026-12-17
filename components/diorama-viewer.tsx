@@ -38,7 +38,7 @@ export function DioramaViewer({
   }, [modelSrc])
 
   return (
-    <div className="relative mt-6 overflow-hidden rounded-xl border border-border/80 bg-zinc-950 px-4 py-5">
+    <div className="relative mt-4 overflow-hidden rounded-xl border border-border/80 bg-zinc-950 px-3 py-3 sm:px-4 sm:py-3.5">
       {/* Sorotan biru kobalt halus */}
       <div
         aria-hidden="true"
@@ -64,7 +64,7 @@ export function DioramaViewer({
       />
 
       {modelSrc && isModelReady ? (
-        <div className="relative mx-auto aspect-3/2 w-full max-w-105">
+        <div className="relative mx-auto aspect-3/2 w-full max-w-88 lg:max-w-92">
           <model-viewer
             src={modelSrc}
             poster={posterImage}
@@ -121,7 +121,7 @@ export function DioramaViewer({
           )}
         </div>
       ) : (
-        <div className="relative mx-auto aspect-3/2 w-full max-w-90">
+        <div className="relative mx-auto aspect-3/2 w-full max-w-88 lg:max-w-92">
           <Image
             src={posterImage}
             alt={alt}

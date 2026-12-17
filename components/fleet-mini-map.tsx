@@ -72,7 +72,7 @@ export function FleetMiniMap({
     .join(" ")
 
   return (
-    <div className="mt-5 rounded-xl border border-border bg-muted/50 p-3.5">
+    <div className="mt-4 rounded-xl border border-border bg-muted/50 p-3">
       <div className="flex items-center justify-between gap-3">
         <p className="font-mono text-[11px] text-muted-foreground">
           LINTANG VS WAKTU / {visiblePoints.length} TITIK AKTIF

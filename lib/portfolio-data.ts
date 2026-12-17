@@ -7,7 +7,7 @@ export function getRepoUrl(repo: string) {
 export const CONTACT = {
   name: "Muhammad Hadid Wiransetyo",
   headline:
-    "Terbuka untuk peluang kerja sebagai Software Engineer dan kolaborasi proyek.",
+    "Terbuka untuk peluang kerja Software Engineer dan kolaborasi proyek.",
   location: "Semarang, Indonesia",
   email: "m.hadid.2001@gmail.com",
   website: "https://hadidwirsty.vercel.app/",
@@ -22,6 +22,7 @@ export interface HeroPhase {
   step: string
   chapter: string
   label: string
+  shortLabel: string
   title: string
   description: string
   image: string
@@ -90,9 +91,10 @@ export const HERO_PHASES: HeroPhase[] = [
     step: "01",
     chapter: "Bab 01",
     label: "Pantauan Koridor",
+    shortLabel: "Koridor",
     title: "Satu bus, satu titik koordinat.",
     description:
-      "Dari simulasi posisi sampai layar pengguna, lewat Go, MQTT, RabbitMQ, dan React.",
+      "Aliran posisi bus simulasi lewat Go, MQTT, RabbitMQ, dan React.",
     image: "/hero/videos/phase-01-poster.webp",
     alt: "Ilustrasi 3D bus transit biru-putih berangkat dari halte modern menuju jalur koridor layang",
     videoSrc: "/hero/videos/phase-01.mp4",
@@ -102,9 +104,10 @@ export const HERO_PHASES: HeroPhase[] = [
     step: "02",
     chapter: "Bab 02",
     label: "Pagar Geografis Depot",
+    shortLabel: "Pagar 50 m",
     title: "Batasnya lima puluh meter.",
     description:
-      "Melewati pagar geografis melahirkan satu kejadian yang menunggu di antrean RabbitMQ.",
+      "Masuk radius 50 meter depot memicu kejadian ke antrean RabbitMQ.",
     image: "/hero/videos/phase-02-poster.webp",
     alt: "Ilustrasi 3D bus transit gandeng berhenti di dalam area depot dengan garis pagar geografis biru menyala",
     videoSrc: "/hero/videos/phase-02.mp4",
@@ -114,9 +117,10 @@ export const HERO_PHASES: HeroPhase[] = [
     step: "03",
     chapter: "Bab 03",
     label: "Aksesibilitas Halte",
+    shortLabel: "Akses Halte",
     title: "Pintu mana yang bisa saya lewati?",
     description:
-      "Informasi jalur tanpa tangga per pintu masuk, dari observasi yang dapat ditelusuri waktunya.",
+      "Status jalur tanpa tangga per pintu masuk sesuai waktu pengamatan.",
     image: "/hero/videos/phase-03-poster.webp",
     alt: "Ilustrasi 3D halte transit modern dengan jalur landai tanpa tangga dan lift kaca menyala hangat",
     videoSrc: "/hero/videos/phase-03.mp4",
@@ -126,9 +130,10 @@ export const HERO_PHASES: HeroPhase[] = [
     step: "04",
     chapter: "Bab 04",
     label: "Arsitektur Lima Repositori",
+    shortLabel: "5 Repositori",
     title: "Lima repositori, satu jalur.",
     description:
-      "Dua studi kasus, satu standar verifikasi: kueri PostgreSQL, kontrak REST API Go, hingga papan ketik di React.",
+      "Dua studi kasus lintas lapisan dengan PostgreSQL, REST API Go, dan antarmuka React.",
     image: "/hero/videos/phase-04-poster.webp",
     alt: "Ilustrasi 3D pandangan udara jaringan koridor layang dan simpul transit malam hari dengan bus melaju terpadu",
     videoSrc: "/hero/videos/phase-04.mp4",
@@ -141,37 +146,36 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
     code: "PROYEK 01",
     name: "Koridor Armada",
     subtitle: "Dasbor posisi dan riwayat GPS bus",
-    role: "Dasbor Armada Bus / Petugas operasional depot",
+    role: "Petugas operasional depot",
     statusLabel: "Dalam pengembangan",
     isDemoReady: false,
     demoLabel: "Masuk Dasbor",
     demoHref: null,
-    accessNote:
-      "Saat rilis, pengunjung masuk sebagai Operator Simulasi (hanya lihat) di /login.",
+    accessNote: "Akses rilis: Operator Simulasi di /login.",
     miniatureImage: "/projects/miniature-armada.webp",
     miniatureAlt:
       "Diorama miniatur 3D isometrik bus transit gandeng biru-putih di atas blok beton bergaris pagar geografis biru",
     modelSrc: "/projects/miniature-armada-v3.glb",
     summary:
-      "Coba peran petugas depot dengan data GPS simulasi. Lihat posisi terakhir sebuah bus, lalu pilih rentang waktu untuk memeriksa jejak perjalanannya.",
+      "Pantau posisi terakhir bus dan saring riwayat GPS per rentang waktu.",
     storyHeadline: "Satu klik penyaring riwayat dari React sampai PostgreSQL",
     storyParagraphs: [
       "Dasbor Armada Bus memisahkan dua kebutuhan petugas depot melalui dua titik akses API Go: /location mengambil cap waktu terbesar untuk bus yang dipilih, sedangkan /history mengambil semua titik dalam rentang waktu secara berurutan.",
-      "Pada data contoh bus B1234XYZ, memilih Rentang contoh menyaring 5 titik menjadi 3 titik yang berakhir pukul 20.51.02 WIB, sementara kartu posisi terakhir tetap menampilkan 20.51.04 WIB karena sampel terbaru berada di luar rentang penyaring.",
+      "Pada data contoh bus B1234XYZ, memilih Rentang 20.50.58 - 20.51.02 menyaring 5 titik menjadi 3 titik yang berakhir pukul 20.51.02 WIB, sementara kartu posisi terakhir tetap menampilkan 20.51.04 WIB karena sampel terbaru berada di luar rentang penyaring.",
     ],
     keySpecs: [
-      { label: "Kendaraan contoh", value: "B1234XYZ (5 titik simulasi)" },
+      { label: "Kendaraan contoh", value: "B1234XYZ (5 titik)" },
       {
-        label: "Titik akses API Go",
+        label: "Titik akses API",
         value: "GET /vehicles/:id/location & /history",
       },
       {
-        label: "Aliran IoT lokal",
-        value: "Simulator pengirim -> Mosquitto -> Go -> PostgreSQL & RabbitMQ",
+        label: "Aliran IoT",
+        value: "Simulator -> Mosquitto -> Go -> PostgreSQL & RabbitMQ",
       },
       {
-        label: "Akses rilis publik",
-        value: "Sesi Operator Simulasi (hanya lihat)",
+        label: "Akses rilis",
+        value: "Operator Simulasi (hanya lihat)",
       },
     ],
     layers: [
@@ -206,19 +210,18 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
     code: "PROYEK 02",
     name: "Koridor Halte",
     subtitle: "Panduan akses halte per pintu masuk",
-    role: "Panduan Akses Halte / Penumpang & moderator simulasi",
+    role: "Penumpang & moderator",
     statusLabel: "Dalam pengembangan",
     isDemoReady: false,
     demoLabel: "Cari Halte",
     demoHref: null,
-    accessNote:
-      "Saat rilis, pencarian dan detail halte terbuka tanpa akun di /halte.",
+    accessNote: "Akses rilis: pencarian halte terbuka di /halte.",
     miniatureImage: "/projects/miniature-halte.webp",
     miniatureAlt:
       "Diorama miniatur 3D isometrik halte kaca-baja modern dengan jalur landai tanpa tangga dan lift penumpang",
     modelSrc: "/projects/miniature-halte-v3.glb",
     summary:
-      "Cari halte latihan dan lihat status fasilitas per pintu masuk beserta waktu pengamatannya. Laporan lama yang baru diterima tetap masuk riwayat tanpa menimpa kondisi yang diamati paling baru.",
+      "Cek status jalur tanpa tangga dan lift per pintu sesuai waktu pengamatan terbaru.",
     storyHeadline:
       "Memisahkan waktu pengamatan dari waktu peninjauan moderator",
     storyParagraphs: [
@@ -228,20 +231,19 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
     keySpecs: [
       {
         label: "Halte contoh",
-        value: "Halte Latihan Merpati (Pintu Utara & Selatan)",
+        value: "Halte Latihan Merpati (Utara & Selatan)",
       },
       {
-        label: "Aturan urutan SQL",
+        label: "Urutan SQL",
         value: "diamati_pada DESC, ditinjau_pada DESC NULLS LAST, id DESC",
       },
       {
-        label: "Fokus kualitas",
-        value:
-          "Uji papan ketik, pembaca layar, perbesaran 200%, dan kontras WCAG 2.2",
+        label: "Aksesibilitas",
+        value: "Papan ketik, pembaca layar, kontras WCAG 2.2",
       },
       {
-        label: "Akses rilis publik",
-        value: "Pencarian & detail terbuka tanpa akun; /moderasi di lab lokal",
+        label: "Akses rilis",
+        value: "Terbuka di /halte; /moderasi di lab lokal",
       },
     ],
     layers: [
@@ -263,7 +265,7 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
       {
         layer: "Aksesibilitas",
         detail:
-          "Membedakan status Tersedia, Terganggu, dan Belum ada informasi terverifikasi tanpa bergantung pada warna saja.",
+          "Membedakan status Tersedia, Terganggu, dan Belum terverifikasi dengan teks jelas, bukan warna saja.",
       },
     ],
     repos: {
@@ -317,23 +319,23 @@ export const HALTE_FIXTURE_TIMELINE: HalteTimelineStep[] = [
     timeLabel: "08.00 WIB",
     title: "Data awal (08.00 WIB)",
     summary:
-      "Kondisi awal hari simulasi: jalur tanpa tangga Pintu Utara tersedia; lift Pintu Selatan belum pernah diperiksa.",
+      "Kondisi awal: jalur Pintu Utara tersedia; lift Pintu Selatan belum pernah diperiksa.",
     rows: [
       {
         door: "Pintu Utara",
         facility: "Jalur tanpa tangga ke area tunggu",
         status: "Tersedia",
         observedAt: "08.00 WIB",
-        reviewedAt: "Data awal simulasi",
-        note: "Observasi awal pada hari simulasi.",
+        reviewedAt: "Data awal",
+        note: "Observasi awal hari simulasi.",
       },
       {
         door: "Pintu Selatan",
         facility: "Lift penumpang",
-        status: "Belum ada informasi terverifikasi",
+        status: "Belum terverifikasi",
         observedAt: "Belum dicatat",
-        reviewedAt: "Belum ada observasi terbit",
-        note: "Fasilitas terdaftar, menunggu pemeriksaan pertama.",
+        reviewedAt: "Belum terbit",
+        note: "Menunggu pemeriksaan pertama.",
       },
     ],
   },
@@ -342,23 +344,23 @@ export const HALTE_FIXTURE_TIMELINE: HalteTimelineStep[] = [
     timeLabel: "09.10 WIB",
     title: "Gangguan baru (09.10 WIB)",
     summary:
-      "Gangguan Pintu Utara diamati pukul 09.00 WIB dan diterima moderator pukul 09.10 WIB; halaman publik langsung menampilkan Terganggu.",
+      "Gangguan Pintu Utara diamati 09.00 WIB dan diterima 09.10 WIB; status publik berubah menjadi Terganggu.",
     rows: [
       {
         door: "Pintu Utara",
         facility: "Jalur tanpa tangga ke area tunggu",
         status: "Terganggu",
         observedAt: "09.00 WIB",
-        reviewedAt: "Ditinjau 09.10 WIB",
-        note: "Laporan gangguan diterbitkan sebagai observasi aktif berdasarkan waktu pengamatan 09.00 WIB.",
+        reviewedAt: "09.10 WIB",
+        note: "Laporan gangguan aktif sesuai waktu pengamatan 09.00 WIB.",
       },
       {
         door: "Pintu Selatan",
         facility: "Lift penumpang",
-        status: "Belum ada informasi terverifikasi",
+        status: "Belum terverifikasi",
         observedAt: "Belum dicatat",
-        reviewedAt: "Belum ada observasi terbit",
-        note: "Status tetap terpisah per pintu masuk.",
+        reviewedAt: "Belum terbit",
+        note: "Status terpisah per pintu masuk.",
       },
     ],
   },
@@ -367,23 +369,23 @@ export const HALTE_FIXTURE_TIMELINE: HalteTimelineStep[] = [
     timeLabel: "09.20 WIB",
     title: "Laporan lama (09.20 WIB)",
     summary:
-      "Laporan lama Tersedia (diamati 08.30 WIB) baru disetujui pukul 09.20 WIB. Kueri mengurutkan berdasarkan waktu pengamatan sehingga 09.00 WIB tetap aktif.",
+      "Laporan lama Tersedia (08.30 WIB) disetujui 09.20 WIB, namun status tetap Terganggu karena 09.00 WIB lebih baru.",
     rows: [
       {
         door: "Pintu Utara",
         facility: "Jalur tanpa tangga ke area tunggu",
         status: "Terganggu",
         observedAt: "09.00 WIB",
-        reviewedAt: "Ditinjau 09.10 WIB",
-        note: "Laporan lama Tersedia (diamati 08.30, ditinjau 09.20) masuk riwayat tanpa menimpa kondisi 09.00 WIB.",
+        reviewedAt: "09.10 WIB",
+        note: "Laporan 08.30 WIB masuk riwayat tanpa menimpa kondisi 09.00 WIB.",
       },
       {
         door: "Pintu Selatan",
         facility: "Lift penumpang",
-        status: "Belum ada informasi terverifikasi",
+        status: "Belum terverifikasi",
         observedAt: "Belum dicatat",
-        reviewedAt: "Belum ada observasi terbit",
-        note: "Status tetap terpisah per pintu masuk.",
+        reviewedAt: "Belum terbit",
+        note: "Status terpisah per pintu masuk.",
       },
     ],
   },
@@ -394,34 +396,34 @@ export const EVIDENCE_FACTS: EvidenceFact[] = [
   {
     tag: "ALIRAN DATA IOT",
     metric: "2 dtk · 50 m",
-    title: "Simulator pengirim dan pagar geografis",
+    title: "Simulator pengirim & pagar geografis",
     detail:
-      "Simulator Go mengirim koordinat 3 kendaraan contoh tiap 2 detik ke topik MQTT QoS 1; radius 50 meter menerbitkan kejadian geofence_entry ke RabbitMQ.",
-    spanClass: "md:col-span-7",
+      "Simulator Go mengirim posisi 3 bus tiap 2 detik ke MQTT QoS 1; radius 50 m memicu kejadian ke RabbitMQ.",
+    spanClass: "lg:col-span-7",
   },
   {
     tag: "KONDISI HALTE",
     metric: "3 status jelas",
-    title: "Tanpa bergantung pada warna saja",
+    title: "Teks status per pintu",
     detail:
-      "Setiap pintu masuk memisahkan status Tersedia, Terganggu, dan Belum ada informasi terverifikasi lengkap dengan jam pengamatan WIB.",
-    spanClass: "md:col-span-5",
+      "Memisahkan Tersedia, Terganggu, dan Belum terverifikasi dengan jam pengamatan WIB.",
+    spanClass: "lg:col-span-5",
   },
   {
-    tag: "AKSESIBILITAS & GERAK",
-    metric: "WCAG 2.2 AA",
-    title: "Operabel lewat papan ketik dan preferensi gerak",
+    tag: "AKSESIBILITAS",
+    metric: "Papan Ketik & Gerak",
+    title: "Fokus jelas & gerak minimal",
     detail:
-      "Navigasi Tab dan panah, fokus terlihat, dialog dapat ditutup dengan Escape, serta menonaktifkan gerak saat preferensi pengurangan animasi aktif.",
-    spanClass: "md:col-span-5",
+      "Dapat dioperasikan lewat Tab, panah, dan Escape, serta mengikuti prefers-reduced-motion.",
+    spanClass: "lg:col-span-5",
   },
   {
-    tag: "ARSITEKTUR RILIS GRATIS",
+    tag: "ARSITEKTUR",
     metric: "5 repositori",
-    title: "Terpisah antara antarmuka web dan layanan peladen",
+    title: "Antarmuka & peladen Go terpisah",
     detail:
-      "Tiga antarmuka web di Vercel Hobby dan dua layanan Go + PostgreSQL di Render Free serta Neon Free agar migrasi dan data awal tetap mandiri.",
-    spanClass: "md:col-span-7",
+      "Tiga antarmuka di Vercel Hobby; dua layanan Go dan PostgreSQL di Render serta Neon.",
+    spanClass: "lg:col-span-7",
   },
 ]
 
@@ -429,32 +431,27 @@ export const PIPELINE_STEPS = [
   {
     step: "01",
     title: "Simulator GPS",
-    detail:
-      "Mengirim muatan data JSON koordinat bus simulasi setiap 2 detik ke topik MQTT.",
+    detail: "Mengirim koordinat JSON tiap 2 detik ke topik MQTT.",
   },
   {
     step: "02",
-    title: "Perantara Pesan Mosquitto",
-    detail:
-      "Menerima pesan QoS 1 pada topik /fleet/vehicle/{vehicle_id}/location.",
+    title: "Mosquitto MQTT",
+    detail: "Menerima pesan QoS 1 di /fleet/vehicle/{vehicle_id}/location.",
   },
   {
     step: "03",
     title: "Layanan Go / Gin",
-    detail:
-      "Memvalidasi koordinat, menyimpan ke PostgreSQL, dan memeriksa radius pagar geografis 50 m.",
+    detail: "Validasi koordinat, simpan ke PostgreSQL, cek radius 50 m.",
   },
   {
     step: "04",
-    title: "RabbitMQ & Pekerja Antrean",
-    detail:
-      "Meneruskan kejadian geofence_entry melalui exchange fleet.events ke antrean geofence_alerts.",
+    title: "RabbitMQ",
+    detail: "Meneruskan geofence_entry lewat fleet.events ke geofence_alerts.",
   },
   {
     step: "05",
     title: "Antarmuka React",
-    detail:
-      "Menyajikan posisi terakhir, penyaring riwayat waktu, serta status akses fasilitas halte.",
+    detail: "Menampilkan posisi terakhir, riwayat waktu, dan status halte.",
   },
 ]
 

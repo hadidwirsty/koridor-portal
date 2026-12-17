@@ -46,15 +46,24 @@ function ChapterSegment({
         isActive ? "text-white" : "text-zinc-400 hover:text-zinc-200"
       }`}
     >
-      <div className="flex items-baseline gap-2 font-mono text-xs">
+      <div className="flex items-baseline gap-1.5 font-mono text-[11px] lg:gap-2 lg:text-xs">
         <span className={isActive ? "font-semibold text-blue-400" : ""}>
           {phase.step}
         </span>
         <span
           className={
             isActive
-              ? "inline truncate text-zinc-100"
-              : "hidden truncate text-zinc-400 group-hover:text-zinc-200 sm:inline"
+              ? "hidden truncate text-zinc-100 sm:inline lg:hidden"
+              : "hidden truncate text-zinc-400 group-hover:text-zinc-200 sm:inline lg:hidden"
+          }
+        >
+          {phase.shortLabel}
+        </span>
+        <span
+          className={
+            isActive
+              ? "hidden truncate text-zinc-100 lg:inline"
+              : "hidden truncate text-zinc-400 group-hover:text-zinc-200 lg:inline"
           }
         >
           {phase.label}
@@ -116,7 +125,7 @@ export function HeroChapterRail({
       <div
         role="tablist"
         aria-label="Pilih bab cerita transportasi"
-        className="flex items-stretch gap-3 sm:gap-5"
+        className="flex items-stretch gap-2.5 sm:gap-3.5 lg:gap-5"
       >
         {HERO_PHASES.map((phase, idx) => (
           <ChapterSegment

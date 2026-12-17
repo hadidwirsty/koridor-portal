@@ -53,57 +53,65 @@ export function ArchitectureSection() {
       <section
         id="alur"
         aria-labelledby="heading-alur"
-        className="bg-muted/40 py-20 text-foreground sm:py-28"
+        className="bg-muted/40 py-12 text-foreground sm:py-14 lg:py-18"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             sectionKey="alur"
-            eyebrow="Alur Data Lintas Lapisan"
+            eyebrow="Alur Data"
             headingId="heading-alur"
-            title="Dari paket koordinat simulasi sampai layar pengguna."
+            title="Dari koordinat GPS sampai layar pengguna."
             headingClassName="sm:text-4xl lg:text-4xl"
           />
 
           <PipelineStats />
 
           <PipelineTrack>
-            <ol className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {PIPELINE_STEPS.map((item, idx) => (
-                <motion.li
-                  key={item.step}
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, y: MOTION_DISTANCE.md }
-                  }
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={REVEAL_VIEWPORT}
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : MOTION_DURATION.medium,
-                    delay: shouldReduceMotion ? 0 : idx * 0.06,
-                    ease: REVEAL_EASE,
-                  }}
-                  className="min-w-0"
-                >
-                  <Card className="relative h-full p-5 shadow-none">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-semibold text-primary-ink">
-                        TAHAP {item.step}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="h-1 w-8 rounded-full bg-primary/30"
-                      />
-                    </div>
-                    <h3 className="mt-4 font-heading text-base font-semibold text-card-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {renderSlashAwareText(item.detail)}
-                    </p>
-                  </Card>
-                </motion.li>
-              ))}
+            <ol className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5">
+              {PIPELINE_STEPS.map((item, idx) => {
+                const spanClass =
+                  idx === PIPELINE_STEPS.length - 1
+                    ? "sm:col-span-2 lg:col-span-3 xl:col-span-1"
+                    : idx >= 3
+                      ? "lg:col-span-3 xl:col-span-1"
+                      : "lg:col-span-2 xl:col-span-1"
+                return (
+                  <motion.li
+                    key={item.step}
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : { opacity: 0, y: MOTION_DISTANCE.md }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={REVEAL_VIEWPORT}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : MOTION_DURATION.medium,
+                      delay: shouldReduceMotion ? 0 : idx * 0.06,
+                      ease: REVEAL_EASE,
+                    }}
+                    className={`min-w-0 ${spanClass}`}
+                  >
+                    <Card className="relative h-full p-4 shadow-none">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs font-semibold text-primary-ink">
+                          TAHAP {item.step}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="h-1 w-8 rounded-full bg-primary/30"
+                        />
+                      </div>
+                      <h3 className="mt-3 font-heading text-base font-semibold text-card-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                        {renderSlashAwareText(item.detail)}
+                      </p>
+                    </Card>
+                  </motion.li>
+                )
+              })}
             </ol>
           </PipelineTrack>
         </div>
@@ -113,27 +121,26 @@ export function ArchitectureSection() {
       <section
         id="arsitektur"
         aria-labelledby="heading-arsitektur"
-        className="bg-background py-20 text-foreground sm:py-28"
+        className="bg-background py-12 text-foreground sm:py-14 lg:py-18"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             sectionKey="arsitektur"
-            eyebrow="Pembagian Lima Repositori"
+            eyebrow="Arsitektur"
             headingId="heading-arsitektur"
-            title="Tiga antarmuka publik, dua layanan Go, biaya rilis Rp0."
+            title="Tiga antarmuka web, dua layanan Go."
             headingClassName="sm:text-4xl lg:text-4xl"
             description={
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Setiap aplikasi memiliki repositori dan basis data Neon terpisah
-                agar migrasi, data awal simulasi, dan pengujian ulang dari
-                README tetap mandiri.
+                Tiap aplikasi memakai repositori dan basis data terpisah agar
+                migrasi tetap mandiri.
               </p>
             }
           />
 
           <EvidenceBento />
 
-          <ul className="mt-10 grid gap-3 md:hidden">
+          <ul className="mt-8 grid gap-3 md:hidden">
             {PORTFOLIO_REPOS.map((row) => (
               <li key={row.repo}>
                 <Card className="p-4 shadow-none">
@@ -180,24 +187,24 @@ export function ArchitectureSection() {
             ))}
           </ul>
 
-          <Reveal className="mt-10 hidden md:block">
+          <Reveal className="mt-6 hidden md:block lg:mt-8">
             <Card className="shadow-none">
               <Table className="min-w-160 text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border bg-muted/50 font-mono text-xs hover:bg-muted/50">
-                    <TableHead className="px-5 py-3.5 text-muted-foreground">
+                    <TableHead className="px-3.5 py-2.5 text-muted-foreground lg:px-4 lg:py-3">
                       Produk
                     </TableHead>
-                    <TableHead className="px-5 py-3.5 text-muted-foreground">
+                    <TableHead className="px-3.5 py-2.5 text-muted-foreground lg:px-4 lg:py-3">
                       Repositori
                     </TableHead>
-                    <TableHead className="px-5 py-3.5 text-muted-foreground">
+                    <TableHead className="px-3.5 py-2.5 text-muted-foreground lg:px-4 lg:py-3">
                       Teknologi
                     </TableHead>
-                    <TableHead className="px-5 py-3.5 text-muted-foreground">
+                    <TableHead className="px-3.5 py-2.5 text-muted-foreground lg:px-4 lg:py-3">
                       Target Rilis
                     </TableHead>
-                    <TableHead className="px-5 py-3.5 text-muted-foreground">
+                    <TableHead className="px-3.5 py-2.5 text-muted-foreground lg:px-4 lg:py-3">
                       Akses
                     </TableHead>
                   </TableRow>
@@ -205,10 +212,10 @@ export function ArchitectureSection() {
                 <TableBody className="divide-y divide-border">
                   {PORTFOLIO_REPOS.map((row) => (
                     <TableRow key={row.repo} className="hover:bg-muted/30">
-                      <TableCell className="px-5 py-4 font-medium whitespace-normal text-foreground">
+                      <TableCell className="px-3.5 py-2.5 font-medium whitespace-normal text-foreground lg:px-4 lg:py-3">
                         {row.product}
                       </TableCell>
-                      <TableCell className="px-5 py-4 font-mono text-xs text-primary-ink">
+                      <TableCell className="px-3.5 py-2.5 font-mono text-xs text-primary-ink lg:px-4 lg:py-3">
                         <a
                           href={getRepoUrl(row.repo)}
                           target="_blank"
@@ -219,13 +226,13 @@ export function ArchitectureSection() {
                           <span className="sr-only"> (buka di tab baru)</span>
                         </a>
                       </TableCell>
-                      <TableCell className="px-5 py-4 text-xs whitespace-normal text-muted-foreground sm:text-sm">
+                      <TableCell className="px-3.5 py-2.5 text-xs whitespace-normal text-muted-foreground sm:text-sm lg:px-4 lg:py-3">
                         {row.stack}
                       </TableCell>
-                      <TableCell className="px-5 py-4 font-mono text-xs text-foreground">
+                      <TableCell className="px-3.5 py-2.5 font-mono text-xs text-foreground lg:px-4 lg:py-3">
                         {row.target}
                       </TableCell>
-                      <TableCell className="px-5 py-4 text-xs whitespace-normal text-muted-foreground sm:text-sm">
+                      <TableCell className="px-3.5 py-2.5 text-xs whitespace-normal text-muted-foreground sm:text-sm lg:px-4 lg:py-3">
                         {row.access}
                       </TableCell>
                     </TableRow>

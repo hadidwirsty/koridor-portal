@@ -98,7 +98,7 @@ export function TechMarquee() {
     <section
       ref={sectionRef}
       aria-label="Teknologi yang dipakai"
-      className="overflow-x-clip border-y border-border bg-background py-6 sm:py-8"
+      className="overflow-x-clip border-y border-border bg-background py-5 sm:py-6"
       onMouseEnter={() => setIsPausedByHover(true)}
       onMouseLeave={() => setIsPausedByHover(false)}
       onFocusCapture={() => setIsFocusedWithin(true)}
@@ -109,7 +109,7 @@ export function TechMarquee() {
       }}
     >
       {shouldReduceMotion ? (
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-5 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-4 px-4 sm:px-6 lg:px-8">
           {TECH_LOGOS.map((logo) => (
             <div
               key={logo.id}
@@ -120,7 +120,7 @@ export function TechMarquee() {
           ))}
         </div>
       ) : (
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6 md:gap-8 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6 md:gap-8 lg:px-8">
           {Array.from({ length: slotCount }, (_, slotIndex) => {
             const logoIndex =
               (cycle * slotCount + slotIndex) % TECH_LOGOS.length

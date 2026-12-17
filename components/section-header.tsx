@@ -30,7 +30,7 @@ export function SectionHeader({
 
   const headerCore = (
     <>
-      <div className="mb-4 flex items-center gap-2.5 font-mono text-xs text-muted-foreground">
+      <div className="mb-2.5 flex items-center gap-2.5 font-mono text-xs text-muted-foreground sm:mb-3">
         <span className="font-semibold text-primary-ink">{step}</span>
         <span aria-hidden="true">/</span>
         <span>{eyebrow}</span>
@@ -60,7 +60,7 @@ export function SectionHeader({
     <div
       data-section-step={step}
       className={cn(
-        "grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end",
+        "grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-6",
         className
       )}
     >

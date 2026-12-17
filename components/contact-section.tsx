@@ -24,23 +24,22 @@ export function ContactSection() {
     <section
       id="kontak"
       aria-labelledby="heading-kontak"
-      className="overflow-hidden border-t border-border bg-muted/25 pt-20 pb-0 text-foreground sm:pt-24 dark:bg-zinc-950/60"
+      className="overflow-hidden border-t border-border bg-muted/25 pt-12 pb-0 text-foreground sm:pt-14 lg:pt-18 dark:bg-zinc-950/60"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <SectionHeader
             sectionKey="kontak"
-            eyebrow="Kontak · Koridor Halte"
+            eyebrow="Kontak"
             headingId="heading-kontak"
-            title="Mari berdiskusi tentang peluang kerja."
+            title="Mari berdiskusi."
             className="max-w-none lg:col-span-7"
             belowHeading={
               <Reveal delay={0.08}>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {CONTACT.headline} Seluruh data di situs ini adalah simulasi
-                  untuk studi kasus rekayasa perangkat lunak.
+                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-3 sm:text-base">
+                  {CONTACT.headline}
                 </p>
-                <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                <p className="mt-3 inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
                   <MapPin className="size-4 shrink-0" aria-hidden="true" />
                   {CONTACT.name} · {CONTACT.location}
                 </p>
@@ -49,7 +48,7 @@ export function ContactSection() {
           />
 
           <Reveal delay={0.12} className="lg:col-span-5">
-            <Card className="p-5 sm:p-6">
+            <Card className="p-4 lg:p-5">
               <div className="flex items-center gap-2 pb-3 font-mono text-[11px] text-muted-foreground">
                 <span className="inline-flex items-center gap-2 text-foreground">
                   <span
@@ -145,7 +144,7 @@ export function ContactSection() {
         </div>
       </div>
 
-      <div className="mt-12 sm:mt-16">
+      <div className="mt-8 sm:mt-10 lg:mt-12">
         <HalteBlueprintSvg />
       </div>
     </section>
