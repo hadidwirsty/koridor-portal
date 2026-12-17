@@ -16,7 +16,7 @@ import { Card } from "@/components/ui/card"
 export const PIPELINE_STATS = [
   { value: 5, unit: "", label: "tahap alur data" },
   { value: 2, unit: " dtk", label: "interval kirim GPS" },
-  { value: 50, unit: " m", label: "radius pagar geografis" },
+  { value: 50, unit: " m", label: "radius geofence" },
   { value: 5, unit: "", label: "repositori terpisah" },
 ] as const
 

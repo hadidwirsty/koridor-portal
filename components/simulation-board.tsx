@@ -95,7 +95,7 @@ export function SimulationBoard() {
           title="Uji aturan data kedua aplikasi."
           description={
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Geser garis waktu untuk melihat penyaring riwayat GPS dan urutan
+              Geser garis waktu untuk melihat filter riwayat GPS dan urutan
               observasi halte.
             </p>
           }

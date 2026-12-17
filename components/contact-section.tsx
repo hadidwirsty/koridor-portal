@@ -73,7 +73,7 @@ export function ContactSection() {
                   <span className="truncate">{CONTACT.email}</span>
                 </span>
                 <span className="hidden shrink-0 font-mono text-xs opacity-90 sm:inline">
-                  Kirim surel
+                  Kirim email
                 </span>
               </a>
 
@@ -98,7 +98,7 @@ export function ContactSection() {
                     className={SECONDARY_LINK_CLASS}
                   >
                     <Globe className="size-4 shrink-0" aria-hidden="true" />
-                    <span>Situs Web</span>
+                    <span>Website</span>
                     <ArrowUpRight
                       className="size-4 shrink-0"
                       aria-hidden="true"

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Koridor | Portofolio Sistem Transportasi",
     description:
-      "Dua studi kasus sistem transportasi publik berbasis data simulasi: Koridor Armada (Dasbor Armada Bus) dan Koridor Halte (Panduan Akses Halte).",
+      "Dua studi kasus sistem transportasi publik berbasis data simulasi: Koridor Armada (Dashboard Armada Bus) dan Koridor Halte (Panduan Akses Halte).",
     type: "website",
     locale: "id_ID",
     images: [

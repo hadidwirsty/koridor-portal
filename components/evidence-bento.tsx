@@ -21,7 +21,7 @@ export function EvidenceBento() {
           Ringkasan Teknis
         </h3>
         <p className="font-mono text-xs text-muted-foreground">
-          Uji otomatis ditambahkan setelah layanan peladen terhubung.
+          Uji otomatis ditambahkan setelah backend terhubung.
         </p>
       </div>
 

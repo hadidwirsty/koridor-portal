@@ -43,7 +43,7 @@ export function ProjectSection() {
           title="Dua studi kasus utama."
           description={
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Antarmuka web dan peladen Go dipisah per proyek. Status saat ini{" "}
+              Frontend dan backend Go dipisah per proyek. Status saat ini{" "}
               <strong className="font-medium text-foreground">
                 Dalam pengembangan
               </strong>
@@ -120,7 +120,7 @@ export function ProjectSection() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
-                    Repositori antarmuka
+                    Repositori frontend
                     <span className="sr-only"> (buka di tab baru)</span>
                   </a>
                   <a
@@ -129,7 +129,7 @@ export function ProjectSection() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
-                    Repositori peladen
+                    Repositori backend
                     <span className="sr-only"> (buka di tab baru)</span>
                   </a>
                 </p>
