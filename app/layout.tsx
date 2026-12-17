@@ -9,7 +9,7 @@ import "./globals.css"
 const siteUrl = getSiteUrl()
 const siteTitle = "Koridor | Portofolio Sistem Transportasi"
 const siteDescription =
-  "Koridor adalah portofolio Software Engineer oleh Muhammad Hadid Wiransetyo menggunakan Go, PostgreSQL, MQTT, RabbitMQ, dan React: Koridor Armada dan Koridor Halte berbasis data simulasi."
+  "Portofolio Software Engineer oleh Muhammad Hadid Wiransetyo: studi kasus Koridor Armada dan Koridor Halte berbasis Go, PostgreSQL, MQTT, dan React."
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -40,17 +40,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteTitle,
     description:
-      "Dua studi kasus sistem transportasi publik berbasis data simulasi: Koridor Armada (Dashboard Armada Bus) dan Koridor Halte (Panduan Akses Halte).",
+      "Dua studi kasus transportasi publik berbasis data simulasi: Koridor Armada dan Koridor Halte.",
     url: "/",
     siteName: "Koridor",
     type: "website",
     locale: "id_ID",
     images: [
       {
-        url: "/hero/videos/phase-01-poster.webp",
-        width: 1920,
-        height: 1080,
-        alt: "Ilustrasi 3D bus transit biru-putih berangkat dari halte modern menuju jalur koridor layang",
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Ilustrasi 3D halte transit modern dengan jalur bus khusus di bawah koridor layang",
       },
     ],
   },
@@ -58,8 +59,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description:
-      "Studi kasus Software Engineer untuk Koridor Armada dan Koridor Halte dengan data simulasi oleh Muhammad Hadid Wiransetyo.",
-    images: ["/hero/videos/phase-01-poster.webp"],
+      "Studi kasus Software Engineer untuk Koridor Armada dan Koridor Halte berbasis data simulasi.",
+    images: ["/og-image.jpg"],
   },
 }
 
@@ -104,7 +105,7 @@ const jsonLd = {
       author: {
         "@id": `${siteUrl}/#person`,
       },
-      primaryImageOfPage: `${siteUrl}/hero/videos/phase-01-poster.webp`,
+      primaryImageOfPage: `${siteUrl}/og-image.jpg`,
     },
   ],
 }

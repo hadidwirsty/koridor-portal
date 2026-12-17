@@ -20,7 +20,7 @@ export interface TechLogoItem {
 export const TECH_LOGOS: readonly TechLogoItem[] = [
   {
     id: "go",
-    name: "Go",
+    name: "Golang",
     href: "https://go.dev/",
     displayLabel: "Golang",
     iconSrc: "/icons/go.svg",

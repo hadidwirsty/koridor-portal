@@ -39,7 +39,6 @@ function ChapterSegment({
       aria-selected={isActive}
       aria-controls="hero-phase-panel"
       tabIndex={isActive ? 0 : -1}
-      aria-label={`${phase.chapter}: ${phase.label}`}
       onClick={onSelect}
       onKeyDown={onKeyDown}
       className={`group flex min-h-11 min-w-0 flex-1 flex-col justify-end gap-2 rounded-md px-1 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
@@ -47,6 +46,7 @@ function ChapterSegment({
       }`}
     >
       <div className="flex items-baseline gap-1.5 font-mono text-[11px] lg:gap-2 lg:text-xs">
+        <span className="sr-only">Bab </span>
         <span className={isActive ? "font-semibold text-blue-400" : ""}>
           {phase.step}
         </span>
