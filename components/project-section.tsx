@@ -1,34 +1,15 @@
-"use client"
-
-import * as React from "react"
-import { ArrowUpRight, FileText } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 import { DioramaViewer } from "@/components/diorama-viewer"
 import { TiltCard } from "@/components/motion/tilt-card"
 import { SectionHeader } from "@/components/section-header"
 import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { Separator } from "@/components/ui/separator"
-import {
-  getRepoUrl,
-  PORTFOLIO_PROJECTS,
-  type ProjectCaseStudy,
-} from "@/lib/portfolio-data"
+import { buttonVariants } from "@/components/ui/button"
+import { getRepoUrl, PORTFOLIO_PROJECTS } from "@/lib/portfolio-data"
 import { cn } from "@/lib/utils"
 
 export function ProjectSection() {
-  const [selectedProject, setSelectedProject] =
-    React.useState<ProjectCaseStudy | null>(null)
-
   return (
     <section
       id="aplikasi"
@@ -134,15 +115,16 @@ export function ProjectSection() {
                   </a>
                 </p>
                 <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                  <Button
-                    type="button"
-                    size="lg"
-                    onClick={() => setSelectedProject(project)}
-                    className="min-h-11 w-full justify-center gap-2 px-4 sm:w-auto"
+                  <Link
+                    href={`/studi-kasus/${project.slug}`}
+                    className={cn(
+                      buttonVariants({ variant: "default", size: "lg" }),
+                      "min-h-11 w-full justify-center gap-2 px-4 sm:w-auto"
+                    )}
                   >
-                    <FileText className="size-4" aria-hidden="true" />
                     <span>Lihat studi kasus</span>
-                  </Button>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
 
                   {project.isDemoReady && project.demoHref ? (
                     <a
@@ -169,102 +151,6 @@ export function ProjectSection() {
           ))}
         </div>
       </div>
-
-      {/* Dialog rincian studi kasus berbasis shadcn Dialog */}
-      <Dialog
-        open={Boolean(selectedProject)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedProject(null)
-        }}
-      >
-        {selectedProject && (
-          <DialogContent className="max-h-[86svh] gap-4 overflow-y-auto p-5 sm:max-w-[min(42rem,calc(100%-2rem))] sm:p-6">
-            <DialogHeader className="pr-12">
-              <p className="font-mono text-xs text-primary-ink">
-                {selectedProject.code} / {selectedProject.statusLabel}
-              </p>
-              <DialogTitle className="text-xl font-semibold tracking-tight sm:text-2xl">
-                {selectedProject.name}
-              </DialogTitle>
-              <DialogDescription className="text-sm font-medium text-foreground">
-                {selectedProject.storyHeadline}
-              </DialogDescription>
-            </DialogHeader>
-
-            <Separator />
-
-            <div className="space-y-2.5">
-              {selectedProject.storyParagraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-sm leading-relaxed text-muted-foreground"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            <div>
-              <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                Tanggung Jawab per Lapisan
-              </h4>
-              <ul className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {selectedProject.layers.map((item) => (
-                  <li
-                    key={item.layer}
-                    className="rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-sm"
-                  >
-                    <span className="font-mono text-xs font-semibold text-primary-ink">
-                      {item.layer}
-                    </span>
-                    <p className="mt-0.5 text-xs leading-relaxed text-foreground">
-                      {item.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <Separator />
-
-            <DialogFooter className="items-stretch justify-between gap-3 sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
-                <span>Repositori:</span>
-                <a
-                  href={getRepoUrl(selectedProject.repos.frontend)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-md break-all text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  {selectedProject.repos.frontend}
-                  <span className="sr-only"> (buka di tab baru)</span>
-                </a>
-                <span aria-hidden="true">&amp;</span>
-                <a
-                  href={getRepoUrl(selectedProject.repos.backend)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-md break-all text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  {selectedProject.repos.backend}
-                  <span className="sr-only"> (buka di tab baru)</span>
-                </a>
-              </div>
-              <DialogClose
-                render={
-                  <Button
-                    type="button"
-                    size="lg"
-                    className="min-h-11 w-full justify-center px-4 sm:w-auto"
-                  />
-                }
-              >
-                Tutup
-              </DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        )}
-      </Dialog>
     </section>
   )
 }

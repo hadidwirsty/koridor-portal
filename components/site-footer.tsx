@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { ArrowUpRight, FileText, Globe, Mail, MapPin } from "lucide-react"
 
 import { ArmadaBlueprintSvg } from "@/components/koridor-blueprints"
@@ -6,7 +7,7 @@ import { Reveal } from "@/components/motion/reveal"
 import { GithubIcon, LinkedinIcon } from "@/components/social-icons"
 import { ThemeModeSwitch } from "@/components/theme-mode-switch"
 import { Separator } from "@/components/ui/separator"
-import { CONTACT, PORTFOLIO_REPOS, getRepoUrl } from "@/lib/portfolio-data"
+import { CONTACT, getRepoUrl, PORTFOLIO_REPOS } from "@/lib/portfolio-data"
 
 const FOOTER_NAV_LINKS = [
   { label: "Beranda", href: "#hero" },
@@ -20,11 +21,15 @@ const FOOTER_NAV_LINKS = [
 const LINK_CLASS =
   "inline-flex min-h-11 max-w-full items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
+interface SiteFooterProps {
+  linkPrefix?: string
+}
+
 /**
  * Site footer uniting structured navigation, repositories, contact info,
  * and a Koridor Armada wireframe bus elevation above the colophon bar.
  */
-export function SiteFooter() {
+export function SiteFooter({ linkPrefix = "" }: SiteFooterProps) {
   return (
     <footer className="overflow-hidden border-t border-border bg-background pt-10 pb-6 text-muted-foreground sm:pt-12 lg:pt-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -64,9 +69,18 @@ export function SiteFooter() {
               <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 sm:grid-cols-1">
                 {FOOTER_NAV_LINKS.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} className={LINK_CLASS}>
-                      {item.label}
-                    </a>
+                    {linkPrefix ? (
+                      <Link
+                        href={`${linkPrefix}${item.href}`}
+                        className={LINK_CLASS}
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <a href={item.href} className={LINK_CLASS}>
+                        {item.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
