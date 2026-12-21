@@ -2,7 +2,7 @@
 
 # Koridor: Portofolio Sistem Transportasi
 
-Portal studi kasus rekayasa **fullstack** sistem transportasi publik berbasis data simulasi oleh **Muhammad Hadid Wiransetyo**.  
+Portal studi kasus sistem transportasi publik berbasis data simulasi oleh **Muhammad Hadid Wiransetyo** (portal frontend aktif, backend Armada tahap awal, repositori Halte belum dibangun).  
 Menampilkan arsitektur **Koridor Armada** (Dasbor Armada Bus) dan **Koridor Halte** (Panduan Akses Halte) dengan simulasi interaktif dan diorama 3D.
 
 [![Website](https://img.shields.io/badge/Live_Demo-koridor.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://koridor.vercel.app)
@@ -41,7 +41,7 @@ Repositori ini memuat kode sumber portal utama **Koridor** yang dibangun dengan 
 
 - 🎬 **Hero editorial 4 bab & Dynamic Island.** Video latar 4 fase berurutan (`01` Pantauan Koridor hingga `04` Arsitektur Lima Repositori) lengkap dengan navigasi Dynamic Island yang mengikuti bagian aktif di layar.
 - 🚌 **Dua halaman studi kasus SSG.** Rute statis `/studi-kasus/koridor-armada` dan `/studi-kasus/koridor-halte` memaparkan alur kerja 3 tahap, spesifikasi teknis, keputusan rekayasa per lapisan, dan tautan lintas studi kasus.
-- 📊 **Papan simulasi interaktif.** Pengunjung dapat mencoba filter rentang waktu GPS (`Unix` ke `WIB`) dan simulasi radius geofence `50 m` pada Koridor Armada, serta menelusuri timeline status akses fasilitas halte pada Koridor Halte.
+- 📊 **Papan simulasi interaktif.** Pengunjung dapat mencoba filter rentang waktu GPS (`Unix` ke `WIB`) dan rancangan simulasi radius geofence `75 m` pada Koridor Armada, serta menelusuri timeline status akses fasilitas halte pada Koridor Halte.
 - 🧊 **Diorama 3D interaktif.** Model 3D armada bus dan halte ditampilkan langsung di browser menggunakan `@google/model-viewer` dengan kontrol putar dan zoom.
 - 🎨 **Tema & aksesibilitas.** Mendukung mode gelap dan terang via `next-themes`, skip-link `#konten-utama`, navigasi keyboard, serta kepatuhan pada `prefers-reduced-motion`.
 - 🔍 **SEO teknis & Open Graph.** Dilengkapi `robots.ts`, `sitemap.ts`, canonical URL, skema JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), dan kartu Open Graph `1200x630` terpisah untuk beranda dan setiap studi kasus.
@@ -69,7 +69,7 @@ Repositori ini memuat kode sumber portal utama **Koridor** yang dibangun dengan 
 
 ## 🔗 Ekosistem Repositori
 
-Portal ini menghubungkan dokumentasi dan simulasi interaktif ke empat repositori aplikasi pendukung (saat ini berstatus dalam pengembangan):
+Portal ini menghubungkan dokumentasi dan simulasi interaktif ke empat repositori aplikasi pendukung (backend Armada tahap awal; frontend Armada dan repositori Halte belum dibangun):
 
 | Studi Kasus        | Layer    | Repositori                                                                                    |
 | ------------------ | -------- | --------------------------------------------------------------------------------------------- |

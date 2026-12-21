@@ -98,7 +98,7 @@ export function FleetMiniMap({
 
       <svg
         role="img"
-        aria-label={`Grafik posisi bus B1234XYZ. Titik bus saat ini pada ${activePoint.timeWib}, lintang ${activePoint.latitude}.`}
+        aria-label={`Grafik posisi bus KRD-014. Titik bus saat ini pada ${activePoint.timeWib}, lintang ${activePoint.latitude}.`}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="mt-1 h-auto w-full"
       >

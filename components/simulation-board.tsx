@@ -63,6 +63,10 @@ export function SimulationBoard() {
     [armadaMode]
   )
 
+  const latestUnix = ARMADA_FIXTURE_POINTS.reduce(
+    (max, point) => Math.max(max, point.unix),
+    0
+  )
   const safeArmadaIndex = Math.min(armadaPointIndex, visiblePoints.length - 1)
   const inspectedPoint = visiblePoints[safeArmadaIndex]
   const halteStep = HALTE_FIXTURE_TIMELINE[halteStepIndex]
@@ -109,7 +113,7 @@ export function SimulationBoard() {
                 <div>
                   <p className="font-mono text-xs text-primary-ink">ARMADA</p>
                   <h3 className="mt-1 font-heading text-xl font-semibold text-foreground">
-                    Bus B1234XYZ (6 Mei 2024)
+                    Bus KRD-014 (1 Desember 2026)
                   </h3>
                 </div>
                 <div className="w-full rounded-lg border border-primary/40 bg-muted/50 px-3 py-2 text-left font-mono sm:w-auto sm:text-right">
@@ -117,7 +121,7 @@ export function SimulationBoard() {
                     POSISI TERAKHIR
                   </p>
                   <p className="text-sm font-semibold text-foreground">
-                    20.51.04 WIB
+                    08.00.12 WIB
                   </p>
                 </div>
               </div>
@@ -139,7 +143,7 @@ export function SimulationBoard() {
                   onClick={() => handleChangeArmadaMode("sample")}
                   className="h-auto min-h-11 w-full justify-center px-3.5 py-2.5 text-center font-mono text-xs whitespace-normal sm:w-auto"
                 >
-                  Rentang 20.50.58 - 20.51.02
+                  Rentang 08.00.03 - 08.00.09
                 </Button>
               </div>
 
@@ -174,7 +178,7 @@ export function SimulationBoard() {
                   <TableBody className="divide-y divide-border text-foreground">
                     <AnimatePresence initial={false}>
                       {visiblePoints.map((point) => {
-                        const isLatest = point.unix === 1715003464
+                        const isLatest = point.unix === latestUnix
                         const isInspected = point.unix === inspectedPoint.unix
                         return (
                           <motion.tr
@@ -246,8 +250,8 @@ export function SimulationBoard() {
                 className="mt-3.5 rounded-xl border border-border bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground"
               >
                 {armadaMode === "sample"
-                  ? "Tersaring 3 titik (s.d. 20.51.02 WIB); posisi terakhir tetap 20.51.04 WIB."
-                  : "Menampilkan 5 titik (20.50.56 - 20.51.04 WIB). Pilih rentang untuk membandingkan /history dan /location."}
+                  ? "Tersaring 3 titik (s.d. 08.00.09 WIB); posisi terakhir tetap 08.00.12 WIB."
+                  : "Menampilkan 5 titik (08.00.00 - 08.00.12 WIB). Pilih rentang untuk membandingkan rancangan /buses/:id/trail dan /buses/:id/position."}
               </p>
             </Card>
           </Reveal>

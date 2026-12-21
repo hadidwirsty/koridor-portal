@@ -14,9 +14,9 @@ import { CountUp } from "@/components/motion/count-up"
 import { Card } from "@/components/ui/card"
 
 export const PIPELINE_STATS = [
-  { value: 5, unit: "", label: "tahap alur data" },
-  { value: 2, unit: " dtk", label: "interval kirim GPS" },
-  { value: 50, unit: " m", label: "radius geofence" },
+  { value: 5, unit: "", label: "tahap rancangan alur" },
+  { value: 3, unit: " dtk", label: "rancangan interval GPS" },
+  { value: 75, unit: " m", label: "rancangan radius geofence" },
   { value: 5, unit: "", label: "repositori terpisah" },
 ] as const
 

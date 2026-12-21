@@ -109,7 +109,7 @@ export const HERO_PHASES: HeroPhase[] = [
     shortLabel: "Koridor",
     title: "Satu bus, satu titik koordinat.",
     description:
-      "Aliran posisi bus simulasi lewat Go, MQTT, RabbitMQ, dan React.",
+      "Rancangan aliran posisi bus simulasi lewat Go, MQTT, RabbitMQ, dan React.",
     image: "/hero/videos/phase-01-poster.webp",
     alt: "Ilustrasi 3D bus transit biru-putih berangkat dari halte modern menuju jalur koridor layang",
     videoSrc: "/hero/videos/phase-01.mp4",
@@ -119,10 +119,10 @@ export const HERO_PHASES: HeroPhase[] = [
     step: "02",
     chapter: "Bab 02",
     label: "Geofence Depot",
-    shortLabel: "Geofence 50 m",
-    title: "Batasnya lima puluh meter.",
+    shortLabel: "Geofence 75 m",
+    title: "Batasnya tujuh puluh lima meter.",
     description:
-      "Masuk radius 50 meter depot memicu kejadian ke antrean RabbitMQ.",
+      "Rancangan geofence: masuk radius 75 meter depot memicu kejadian ke antrean RabbitMQ.",
     image: "/hero/videos/phase-02-poster.webp",
     alt: "Ilustrasi 3D bus transit gandeng berhenti di dalam area depot dengan garis geofence biru menyala",
     videoSrc: "/hero/videos/phase-02.mp4",
@@ -135,7 +135,7 @@ export const HERO_PHASES: HeroPhase[] = [
     shortLabel: "Akses Halte",
     title: "Pintu mana yang bisa saya lewati?",
     description:
-      "Status jalur tanpa tangga per pintu masuk sesuai waktu pengamatan.",
+      "Rancangan status jalur tanpa tangga per pintu masuk sesuai waktu pengamatan.",
     image: "/hero/videos/phase-03-poster.webp",
     alt: "Ilustrasi 3D halte transit modern dengan jalur landai tanpa tangga dan lift kaca menyala hangat",
     videoSrc: "/hero/videos/phase-03.mp4",
@@ -148,7 +148,7 @@ export const HERO_PHASES: HeroPhase[] = [
     shortLabel: "5 Repositori",
     title: "Lima repositori, satu jalur.",
     description:
-      "Dua studi kasus fullstack dengan PostgreSQL, REST API Go, dan frontend React.",
+      "Portal frontend aktif; backend Armada tahap awal, repositori Halte belum dibangun.",
     image: "/hero/videos/phase-04-poster.webp",
     alt: "Ilustrasi 3D pandangan udara jaringan koridor layang dan simpul transit malam hari dengan bus melaju terpadu",
     videoSrc: "/hero/videos/phase-04.mp4",
@@ -177,47 +177,47 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
       "Kartu pratinjau studi kasus Koridor Armada dengan tombol Baca Studi Kasus dan diorama 3D bus transit",
     seoTitle: "Koridor Armada | Studi Kasus Koridor",
     seoDescription:
-      "Studi kasus fullstack Koridor Armada: pantauan posisi GPS bus, filter riwayat rentang waktu, dan geofence 50 m berbasis Go, MQTT, RabbitMQ, dan React.",
+      "Studi kasus Koridor Armada (rancangan arsitektur, backend tahap awal): pantauan posisi GPS bus, filter riwayat rentang waktu, dan geofence 75 m dengan Go, MQTT, RabbitMQ, dan React.",
     ogDescription:
-      "Studi kasus Koridor Armada: pantauan GPS bus dan filter riwayat berbasis Go, MQTT, RabbitMQ, dan React.",
+      "Studi kasus Koridor Armada: rancangan pantauan GPS bus dan filter riwayat berbasis Go, MQTT, RabbitMQ, dan React.",
     highlightMetric: "5 titik GPS",
-    highlightLabel: "interval kirim 2 detik · radius geofence 50 m",
+    highlightLabel: "rancangan interval kirim 3 detik · radius geofence 75 m",
     summary:
-      "Pantau posisi terakhir bus dan saring riwayat GPS per rentang waktu.",
+      "Rancangan pemantauan posisi terakhir bus dan filter riwayat GPS per rentang waktu.",
     storyHeadline: "Satu klik filter riwayat dari React sampai PostgreSQL",
     storyParagraphs: [
-      "Dashboard Armada Bus memisahkan dua kebutuhan petugas depot melalui dua endpoint API Go: /location mengambil timestamp terbesar untuk bus yang dipilih, sedangkan /history mengambil semua titik dalam rentang waktu secara berurutan.",
-      "Pada data contoh bus B1234XYZ, memilih Rentang 20.50.58 - 20.51.02 menyaring 5 titik menjadi 3 titik yang berakhir pukul 20.51.02 WIB, sementara kartu posisi terakhir tetap menampilkan 20.51.04 WIB karena sampel terbaru berada di luar rentang filter.",
+      "Dalam rancangan Dashboard Armada Bus, dua kebutuhan petugas depot dipisah melalui dua endpoint API Go: /buses/:id/position mengambil recorded_at terbesar untuk bus yang dipilih, sedangkan /buses/:id/trail mengambil semua titik dalam rentang waktu secara berurutan. Saat ini backend masih tahap awal (endpoint GET /health berbasis net/http dan helper validasi, posisi terbaru, serta filter rentang in-memory).",
+      "Pada data contoh bus KRD-014 (1 Desember 2026), memilih Rentang 08.00.03 - 08.00.09 menyaring 5 titik menjadi 3 titik yang berakhir pukul 08.00.09 WIB, sementara kartu posisi terakhir tetap menampilkan 08.00.12 WIB karena sampel terbaru berada di luar rentang filter.",
     ],
-    workflowTitle: "Alur pantauan dan filter riwayat GPS",
+    workflowTitle: "Rancangan alur pantauan dan filter riwayat GPS",
     workflowSteps: [
       {
         step: "1",
         title: "Kirim koordinat simulasi",
         detail:
-          "Simulator Go mengirim payload JSON posisi 3 bus setiap 2 detik ke topik MQTT QoS 1 (/fleet/vehicle/{vehicle_id}/location).",
+          "Rancangan: simulator Go mengirim payload JSON posisi 4 bus setiap 3 detik ke topik MQTT QoS 1 (koridor/armada/{bus_id}/posisi).",
       },
       {
         step: "2",
         title: "Validasi, simpan, dan cek geofence",
         detail:
-          "Layanan Go/Gin memvalidasi koordinat, menyimpan ke tabel vehicle_locations di PostgreSQL, lalu menerbitkan geofence_entry ke RabbitMQ saat bus masuk radius 50 m.",
+          "Rancangan: layanan Go/Gin memvalidasi koordinat, menyimpan ke tabel bus_positions di PostgreSQL, lalu menerbitkan zona_depot_masuk ke RabbitMQ saat bus masuk radius 75 m.",
       },
       {
         step: "3",
         title: "Pisahkan posisi terakhir dan riwayat",
         detail:
-          "Frontend React memanggil /location dan /history secara terpisah agar penyaringan rentang waktu tidak menimpa kartu posisi terakhir bus.",
+          "Rancangan: frontend React memanggil /buses/:id/position dan /buses/:id/trail secara terpisah agar penyaringan rentang waktu tidak menimpa kartu posisi terakhir bus.",
       },
     ],
     keySpecs: [
-      { label: "Kendaraan contoh", value: "B1234XYZ (5 titik)" },
+      { label: "Bus contoh", value: "KRD-014 (5 titik)" },
       {
-        label: "Endpoint API",
-        value: "GET /vehicles/:id/location & /history",
+        label: "Rancangan API",
+        value: "GET /buses/:id/position & /buses/:id/trail",
       },
       {
-        label: "Aliran IoT",
+        label: "Rancangan IoT",
         value: "Simulator -> Mosquitto -> Go -> PostgreSQL & RabbitMQ",
       },
       {
@@ -229,22 +229,22 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
       {
         layer: "React",
         detail:
-          "Mengirim batas waktu detik Unix ke endpoint riwayat tanpa menimpa kartu posisi terakhir.",
+          "Rancangan: mengirim batas waktu detik Unix ke endpoint /buses/:id/trail tanpa menimpa kartu posisi terakhir.",
       },
       {
         layer: "Go / Gin",
         detail:
-          "Memvalidasi vehicle_id, start < end, lalu meneruskan parameter query berparameter.",
+          "Tahap awal (GET /health & helper lokasi in-memory); rancangan memvalidasi bus_id, start < end, lalu meneruskan parameter query berparameter.",
       },
       {
         layer: "PostgreSQL",
         detail:
-          "Menyimpan riwayat pada tabel vehicle_locations dengan indeks vehicle_id dan timestamp.",
+          "Rancangan: menyimpan riwayat pada tabel bus_positions dengan indeks bus_id dan recorded_at.",
       },
       {
         layer: "RabbitMQ",
         detail:
-          "Menyalurkan kejadian geofence_entry pada exchange fleet.events ke antrean geofence_alerts.",
+          "Rancangan: menyalurkan kejadian zona_depot_masuk pada exchange koridor.events ke antrean armada.geofence.",
       },
     ],
     repos: {
@@ -273,7 +273,7 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
       "Kartu pratinjau studi kasus Koridor Halte dengan tombol Baca Studi Kasus dan diorama 3D halte transit",
     seoTitle: "Koridor Halte | Studi Kasus Koridor",
     seoDescription:
-      "Studi kasus fullstack Koridor Halte: panduan aksesibilitas jalur tanpa tangga dan lift per pintu masuk dengan urutan SQL waktu pengamatan terbaru WIB.",
+      "Studi kasus Koridor Halte (rancangan arsitektur, repositori belum dibangun): panduan aksesibilitas jalur tanpa tangga dan lift per pintu masuk dengan urutan SQL waktu pengamatan terbaru WIB.",
     ogDescription:
       "Studi kasus Koridor Halte: panduan jalur tanpa tangga dan lift per pintu sesuai waktu pengamatan terbaru.",
     highlightMetric: "3 status jelas",
@@ -318,7 +318,8 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
       },
       {
         label: "Aksesibilitas",
-        value: "Keyboard, screen reader, kontras WCAG 2.2",
+        value:
+          "Target WCAG 2.2 AA (keyboard, pembaca layar, kontras); pengujian direncanakan",
       },
       {
         label: "Akses rilis",
@@ -360,38 +361,38 @@ export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {
 
 export const ARMADA_FIXTURE_POINTS: ArmadaPoint[] = [
   {
-    unix: 1715003456,
-    timeWib: "20.50.56 WIB",
-    latitude: "-6.2080",
-    longitude: "106.8456",
+    unix: 1796086800,
+    timeWib: "08.00.00 WIB",
+    latitude: "-6.9850",
+    longitude: "110.4088",
     inSampleRange: false,
   },
   {
-    unix: 1715003458,
-    timeWib: "20.50.58 WIB",
-    latitude: "-6.2088",
-    longitude: "106.8456",
+    unix: 1796086803,
+    timeWib: "08.00.03 WIB",
+    latitude: "-6.9848",
+    longitude: "110.4089",
     inSampleRange: true,
   },
   {
-    unix: 1715003460,
-    timeWib: "20.51.00 WIB",
-    latitude: "-6.2087",
-    longitude: "106.8456",
+    unix: 1796086806,
+    timeWib: "08.00.06 WIB",
+    latitude: "-6.9845",
+    longitude: "110.4090",
     inSampleRange: true,
   },
   {
-    unix: 1715003462,
-    timeWib: "20.51.02 WIB",
-    latitude: "-6.2080",
-    longitude: "106.8456",
+    unix: 1796086809,
+    timeWib: "08.00.09 WIB",
+    latitude: "-6.9842",
+    longitude: "110.4090",
     inSampleRange: true,
   },
   {
-    unix: 1715003464,
-    timeWib: "20.51.04 WIB",
-    latitude: "-6.2088",
-    longitude: "106.8456",
+    unix: 1796086812,
+    timeWib: "08.00.12 WIB",
+    latitude: "-6.9840",
+    longitude: "110.4090",
     inSampleRange: false,
   },
 ]
@@ -474,14 +475,13 @@ export const HALTE_FIXTURE_TIMELINE: HalteTimelineStep[] = [
   },
 ]
 
-// Sumber angka: cmd/publisher/main.go (2 dtk), internal/mqtt/subscriber.go (50 m & geofence_entry), tasks/rencana-deploy.md (5 repo).
 export const EVIDENCE_FACTS: EvidenceFact[] = [
   {
-    tag: "ALIRAN DATA IOT",
-    metric: "2 dtk · 50 m",
-    title: "Publisher IoT & geofence",
+    tag: "RANCANGAN ALIRAN IOT",
+    metric: "3 dtk · 75 m",
+    title: "Rancangan publisher IoT & geofence",
     detail:
-      "Simulator Go mengirim posisi 3 bus tiap 2 detik ke MQTT QoS 1; radius 50 m memicu kejadian ke RabbitMQ.",
+      "Rancangan simulator Go mengirim posisi 4 bus tiap 3 detik ke MQTT QoS 1; radius 75 m memicu kejadian ke RabbitMQ.",
     spanClass: "lg:col-span-7",
   },
   {
@@ -495,9 +495,9 @@ export const EVIDENCE_FACTS: EvidenceFact[] = [
   {
     tag: "AKSESIBILITAS",
     metric: "Keyboard & Motion",
-    title: "Fokus jelas & gerak minimal",
+    title: "Keyboard & gerak minimal",
     detail:
-      "Dapat dioperasikan lewat Tab, panah, dan Escape, serta mengikuti prefers-reduced-motion.",
+      "Dapat dioperasikan lewat keyboard (Tab, panah, Escape) dan menghormati prefers-reduced-motion.",
     spanClass: "lg:col-span-5",
   },
   {
@@ -505,7 +505,7 @@ export const EVIDENCE_FACTS: EvidenceFact[] = [
     metric: "5 repositori",
     title: "Frontend & backend Go terpisah",
     detail:
-      "Tiga frontend di Vercel Hobby; dua backend Go dan PostgreSQL di Render serta Neon.",
+      "Portal frontend aktif; backend Armada tahap awal (GET /health & helper in-memory); repositori Halte dan frontend Armada belum dibangun.",
     spanClass: "lg:col-span-7",
   },
 ]
@@ -514,27 +514,31 @@ export const PIPELINE_STEPS = [
   {
     step: "01",
     title: "Simulator GPS",
-    detail: "Mengirim koordinat JSON tiap 2 detik ke topik MQTT.",
+    detail: "Rancangan: mengirim koordinat JSON tiap 3 detik ke topik MQTT.",
   },
   {
     step: "02",
     title: "Mosquitto MQTT",
-    detail: "Menerima pesan QoS 1 di /fleet/vehicle/{vehicle_id}/location.",
+    detail:
+      "Rancangan: menerima pesan QoS 1 di koridor/armada/{bus_id}/posisi.",
   },
   {
     step: "03",
     title: "Backend Go / Gin",
-    detail: "Validasi koordinat, simpan ke PostgreSQL, cek radius 50 m.",
+    detail:
+      "Tahap awal (GET /health & helper in-memory); rancangan validasi koordinat, simpan ke PostgreSQL, cek radius 75 m.",
   },
   {
     step: "04",
     title: "RabbitMQ",
-    detail: "Meneruskan geofence_entry lewat fleet.events ke geofence_alerts.",
+    detail:
+      "Rancangan: meneruskan zona_depot_masuk lewat koridor.events ke armada.geofence.",
   },
   {
     step: "05",
     title: "Frontend React",
-    detail: "Menampilkan posisi terakhir, riwayat waktu, dan status halte.",
+    detail:
+      "Rancangan: menampilkan posisi terakhir, riwayat waktu, dan status halte.",
   },
 ]
 
@@ -544,34 +548,34 @@ export const PORTFOLIO_REPOS = [
     repo: "portofolio-transportasi-frontend",
     stack: "Next.js, Tailwind CSS v4, Motion",
     target: "Vercel Hobby",
-    access: "Terbuka untuk publik",
+    access: "Aktif, terbuka untuk publik",
   },
   {
     product: "Koridor Armada (Frontend)",
     repo: "dashboard-armada-bus-frontend",
-    stack: "React, TypeScript, Tailwind CSS",
+    stack: "Rancangan: React, TypeScript, Tailwind CSS",
     target: "Vercel Hobby",
-    access: "Masuk Operator Simulasi (/login)",
+    access: "Belum dibangun (rancangan /login)",
   },
   {
     product: "Koridor Armada (Backend)",
     repo: "dashboard-armada-bus-backend",
-    stack: "Go, Gin, PostgreSQL, MQTT, RabbitMQ",
+    stack: "Go (tahap awal); rancangan Gin, PostgreSQL, MQTT, RabbitMQ",
     target: "Render Free + Neon Free",
-    access: "Verifikasi sesi + IoT lokal Compose",
+    access: "Tahap awal (GET /health & helper in-memory)",
   },
   {
     product: "Koridor Halte (Frontend)",
     repo: "panduan-akses-halte-frontend",
-    stack: "React, TypeScript, Uji WCAG 2.2",
+    stack: "Rancangan: React, TypeScript, Target WCAG 2.2 AA",
     target: "Vercel Hobby",
-    access: "Pencarian & detail publik (/halte)",
+    access: "Belum dibangun (rancangan /halte)",
   },
   {
     product: "Koridor Halte (Backend)",
     repo: "panduan-akses-halte-backend",
-    stack: "Go, PostgreSQL, Transaksi Moderasi",
+    stack: "Rancangan: Go, PostgreSQL, Transaksi Moderasi",
     target: "Render Free + Neon Free",
-    access: "API publik + /moderasi di lab lokal",
+    access: "Belum dibangun (rancangan API & /moderasi)",
   },
 ]

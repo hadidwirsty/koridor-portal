@@ -58,9 +58,9 @@ export function ArchitectureSection() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             sectionKey="alur"
-            eyebrow="Alur Data"
+            eyebrow="Rancangan Alur Data"
             headingId="heading-alur"
-            title="Dari koordinat GPS sampai layar pengguna."
+            title="Rancangan aliran dari koordinat GPS sampai layar pengguna."
             headingClassName="sm:text-4xl lg:text-4xl"
           />
 

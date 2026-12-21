@@ -9,7 +9,7 @@ import "./globals.css"
 const siteUrl = getSiteUrl()
 const siteTitle = "Koridor | Portofolio Sistem Transportasi"
 const siteDescription =
-  "Portofolio Software Engineer oleh Muhammad Hadid Wiransetyo: studi kasus Koridor Armada dan Koridor Halte berbasis Go, PostgreSQL, MQTT, dan React."
+  "Portofolio Software Engineer oleh Muhammad Hadid Wiransetyo: studi kasus Koridor Armada dan Koridor Halte (portal frontend aktif, backend tahap awal)."
 
 const archivo = Archivo({
   subsets: ["latin"],

@@ -132,17 +132,6 @@ export const TECH_LOGOS: readonly TechLogoItem[] = [
     height: 17,
     iconClassName: "h-4.5 w-auto shrink-0 sm:h-5",
   },
-  {
-    id: "wcag",
-    name: "W3C WCAG 2.2",
-    href: "https://www.w3.org/WAI/standards-guidelines/wcag/",
-    displayLabel: "WCAG 2.2",
-    iconSrc: "/icons/wcag.svg",
-    width: 24,
-    height: 24,
-    iconClassName: "size-6 shrink-0",
-    themeClassName: "dark:brightness-135",
-  },
 ] as const
 
 /** Merender tautan logo teknologi dari `public/icons/` yang mengarah ke situs resminya. */

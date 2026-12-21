@@ -11,7 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Project Guide: Koridor (`portofolio-transportasi-frontend`)
 
 ## Overview
-Landing page portofolio sistem transportasi publik (**Koridor**) yang menampilkan dua studi kasus fullstack berbasis data simulasi (**Koridor Armada** dan **Koridor Halte**).
+Landing page portofolio sistem transportasi publik (**Koridor**) yang menampilkan dua studi kasus berbasis data simulasi (**Koridor Armada** dan **Koridor Halte**): portal frontend aktif, backend Armada tahap awal, dan repositori Halte belum dibangun.
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript (`strict: true`)
@@ -25,6 +25,7 @@ Landing page portofolio sistem transportasi publik (**Koridor**) yang menampilka
 - `pnpm build` — Build produksi Next.js
 - `pnpm start` — Menjalankan hasil build produksi
 - `pnpm typecheck` — Pemeriksaan tipe TypeScript (`tsc --noEmit`)
+- `pnpm test` — Pengujian unit data dan kontrak teks (`node --test tests/**/*.test.mjs`)
 - `pnpm lint` — Pemeriksaan lint (`eslint`)
 - `pnpm format` — Format kode (`prettier --write "**/*.{ts,tsx}"`)
 
@@ -48,5 +49,5 @@ Landing page portofolio sistem transportasi publik (**Koridor**) yang menampilka
 ## Boundaries
 - Jangan pernah commit file `.env*`, kredensial/secret, aset mentah (`/assets-raw/`), atau artefak proses development lokal (`.agents/`, `docs/plans/`, cache IDE/AI).
 - Jangan menghapus blok `<!-- BEGIN:nextjs-agent-rules -->` di bagian atas file ini.
-- Jalankan minimal `pnpm typecheck`, `pnpm lint`, dan `pnpm build` sebelum menyatakan perubahan kode selesai (saat ini belum ada test runner otomatis di repositori).
+- Jalankan minimal `pnpm test`, `pnpm typecheck`, `pnpm lint`, dan `pnpm build` sebelum menyatakan perubahan kode selesai.
 - Jangan menjalankan perintah Git destruktif tanpa persetujuan eksplisit.

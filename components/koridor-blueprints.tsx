@@ -295,7 +295,7 @@ export function HalteBlueprintSvg() {
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
             letterSpacing="0.08em"
           >
-            HALTE · WCAG
+            HALTE · AKSES
           </text>
         </motion.g>
       </svg>

@@ -51,9 +51,9 @@ export function SiteFooter({ linkPrefix = "" }: SiteFooterProps) {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Dua studi kasus sistem transportasi publik berbasis Go, MQTT,
-              RabbitMQ, dan React. Seluruh rute, posisi bus, dan status halte
-              adalah data simulasi.
+              Dua rancangan studi kasus sistem transportasi publik berbasis Go,
+              MQTT, RabbitMQ, dan React. Seluruh rute, posisi bus, dan status
+              halte adalah data simulasi.
             </p>
           </div>
         </Reveal>
