@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url"
 
 import {
   ARMADA_FIXTURE_POINTS,
+  CONTACT,
   EVIDENCE_FACTS,
   HERO_PHASES,
   PIPELINE_STEPS,
@@ -68,7 +69,7 @@ test("Armada fixture points use 2026-12-01 08:00:00 WIB (+3s) and cross 75 m rad
   )
 })
 
-test("Koridor Armada data and pipeline use new Koridor-owned identifiers", () => {
+test("Koridor Armada data and pipeline describe a backend exercise without exposing identifiers", () => {
   const armada = PORTFOLIO_PROJECTS.find((p) => p.id === "armada")
   assert.ok(armada, "armada project must exist")
 
@@ -80,16 +81,7 @@ test("Koridor Armada data and pipeline use new Koridor-owned identifiers", () =>
 
   for (const token of [
     "KRD-014",
-    "bus_id",
-    "koridor/armada/{bus_id}/posisi",
-    "koridor.events",
-    "armada.geofence",
-    "zona_depot_masuk",
-    "bus_positions",
-    "recorded_at",
-    "GET /buses/:id/position",
-    "/buses/:id/trail",
-    "75 m",
+    "latihan backend",
     "3 detik",
     "4 bus",
     "1 Desember 2026",
@@ -100,9 +92,10 @@ test("Koridor Armada data and pipeline use new Koridor-owned identifiers", () =>
     )
   }
 
+  assert.doesNotMatch(combined, /bus_id|bus_positions|zona_depot|koridor\.events|armada\.geofence|75 m|payload/i)
   const depotPhase = HERO_PHASES.find((p) => p.id === "depot")
-  assert.equal(depotPhase?.shortLabel, "Geofence 75 m")
-  assert.ok(depotPhase?.description.includes("75 meter"))
+  assert.equal(depotPhase?.shortLabel, "Area depot")
+  assert.ok(depotPhase?.description.includes("area depot"))
 
   const simBoard = readRepoFile("components/simulation-board.tsx")
   const miniMap = readRepoFile("components/fleet-mini-map.tsx")
@@ -112,7 +105,7 @@ test("Koridor Armada data and pipeline use new Koridor-owned identifiers", () =>
   assert.ok(simBoard.includes("Rentang 08.00.03 - 08.00.09"))
   assert.ok(miniMap.includes("KRD-014"))
   assert.ok(pipelineProgress.includes("value: 3"))
-  assert.ok(pipelineProgress.includes("value: 75"))
+  assert.ok(pipelineProgress.includes("value: 5"))
 })
 
 test("Portal claims and repository statuses match verified implementation", () => {
@@ -125,7 +118,7 @@ test("Portal claims and repository statuses match verified implementation", () =
   for (const [label, content] of [
     ["README.md", readme],
     ["AGENTS.md", agents],
-    ["lib/portfolio-data.ts", portfolioSource],
+    ["lib/portfolio-data.ts", portfolioSource.replace(CONTACT.headline, "")],
   ]) {
     assert.doesNotMatch(
       content,
@@ -133,6 +126,9 @@ test("Portal claims and repository statuses match verified implementation", () =
       `${label} must not claim unverified fullstack status`
     )
   }
+
+  assert.equal(CONTACT.role, "Frontend Engineer")
+  assert.match(CONTACT.headline, /Frontend Engineer.*Fullstack Engineer.*Jakarta/)
 
   const halte = PORTFOLIO_PROJECTS.find((p) => p.id === "halte")
   const halteA11y = halte?.keySpecs.find((s) => s.label === "Aksesibilitas")
@@ -170,4 +166,17 @@ test("Portal claims and repository statuses match verified implementation", () =
     PIPELINE_STEPS.every((s) => /rancangan|tahap awal/i.test(s.detail)),
     "PIPELINE_STEPS should mark unbuilt steps as rancangan or tahap awal"
   )
+})
+
+test("Case studies mark designed access routes and expose the active simulation", () => {
+  const armada = PORTFOLIO_PROJECTS.find(({ id }) => id === "armada")
+  const halte = PORTFOLIO_PROJECTS.find(({ id }) => id === "halte")
+  assert.ok(armada && halte)
+  assert.match(armada.accessNote, /Rancangan akses operator.*\/login/)
+  assert.match(armada.ogDescription, /simulasi tersedia di portal.*backend Armada masih tahap awal/i)
+  assert.match(halte.accessNote, /Rancangan akses.*\/halte/)
+  assert.match(halte.ogDescription, /rancangan.*jalur tanpa tangga/i)
+  assert.ok(PORTFOLIO_PROJECTS.every(({ demoHref, isDemoReady }) => demoHref === null && !isDemoReady))
+  const architecture = EVIDENCE_FACTS.find(({ tag }) => tag === "ARSITEKTUR")
+  assert.match(architecture.detail, /Portal dan simulasi aktif.*backend Armada.*tahap awal.*frontend Armada terpisah.*frontend dan backend Halte.*rancang/i)
 })

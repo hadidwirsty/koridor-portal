@@ -2,14 +2,13 @@ import type { Metadata } from "next"
 import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
-import { CONTACT, getSiteUrl } from "@/lib/portfolio-data"
+import { CONTACT, getSiteUrl, KORIDOR_STATUS } from "@/lib/portfolio-data"
 import { cn } from "@/lib/utils"
 import "./globals.css"
 
 const siteUrl = getSiteUrl()
 const siteTitle = "Koridor | Portofolio Sistem Transportasi"
-const siteDescription =
-  "Portofolio Software Engineer oleh Muhammad Hadid Wiransetyo: studi kasus Koridor Armada dan Koridor Halte (portal frontend aktif, backend tahap awal)."
+const siteDescription = KORIDOR_STATUS
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -39,8 +38,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: siteTitle,
-    description:
-      "Dua studi kasus transportasi publik berbasis data simulasi: Koridor Armada dan Koridor Halte.",
+    description: siteDescription,
     url: "/",
     siteName: "Koridor",
     type: "website",
@@ -58,8 +56,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description:
-      "Studi kasus Software Engineer untuk Koridor Armada dan Koridor Halte berbasis data simulasi.",
+    description: siteDescription,
     images: ["/og-koridor.jpg"],
   },
 }
@@ -71,7 +68,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: CONTACT.name,
-      jobTitle: "Software Engineer",
+      jobTitle: CONTACT.role,
       url: CONTACT.website,
       email: `mailto:${CONTACT.email}`,
       address: {

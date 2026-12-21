@@ -46,7 +46,7 @@ export function SiteFooter({ linkPrefix = "" }: SiteFooterProps) {
                 {CONTACT.name}
               </p>
               <p className="mt-1 font-mono text-xs text-muted-foreground">
-                Software Engineer · Portofolio Sistem Transportasi
+                {CONTACT.role} · Portofolio Sistem Transportasi
               </p>
             </div>
 

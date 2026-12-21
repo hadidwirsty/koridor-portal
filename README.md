@@ -33,6 +33,8 @@ Menampilkan arsitektur **Koridor Armada** (Dasbor Armada Bus) dan **Koridor Halt
 
 ## 🌟 Sekilas Proyek
 
+Koridor Armada berawal dari latihan backend. Penyimpanan riwayat di PostgreSQL masih dirancang.
+
 Repositori ini memuat kode sumber portal utama **Koridor** yang dibangun dengan **Next.js 16 (App Router)**, **React 19**, **TypeScript** (_strict mode_), dan **Tailwind CSS v4**. Portal ini mendokumentasikan arsitektur sistem transportasi publik berbasis data simulasi untuk dua studi kasus utama: **Koridor Armada** (pemantauan armada bus, riwayat lokasi GPS, dan deteksi geofence depot) serta **Koridor Halte** (informasi aksesibilitas fasilitas halte bagi penumpang).
 
 ---
@@ -41,7 +43,7 @@ Repositori ini memuat kode sumber portal utama **Koridor** yang dibangun dengan 
 
 - 🎬 **Hero editorial 4 bab & Dynamic Island.** Video latar 4 fase berurutan (`01` Pantauan Koridor hingga `04` Arsitektur Lima Repositori) lengkap dengan navigasi Dynamic Island yang mengikuti bagian aktif di layar.
 - 🚌 **Dua halaman studi kasus SSG.** Rute statis `/studi-kasus/koridor-armada` dan `/studi-kasus/koridor-halte` memaparkan alur kerja 3 tahap, spesifikasi teknis, keputusan rekayasa per lapisan, dan tautan lintas studi kasus.
-- 📊 **Papan simulasi interaktif.** Pengunjung dapat mencoba filter rentang waktu GPS (`Unix` ke `WIB`) dan rancangan simulasi radius geofence `75 m` pada Koridor Armada, serta menelusuri timeline status akses fasilitas halte pada Koridor Halte.
+- 📊 **Papan simulasi interaktif.** Pengunjung dapat mencoba filter rentang waktu GPS (`Unix` ke `WIB`) dan rancangan batas area depot pada Koridor Armada, serta menelusuri timeline status akses fasilitas halte pada Koridor Halte.
 - 🧊 **Diorama 3D interaktif.** Model 3D armada bus dan halte ditampilkan langsung di browser menggunakan `@google/model-viewer` dengan kontrol putar dan zoom.
 - 🎨 **Tema & aksesibilitas.** Mendukung mode gelap dan terang via `next-themes`, skip-link `#konten-utama`, navigasi keyboard, serta kepatuhan pada `prefers-reduced-motion`.
 - 🔍 **SEO teknis & Open Graph.** Dilengkapi `robots.ts`, `sitemap.ts`, canonical URL, skema JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), dan kartu Open Graph `1200x630` terpisah untuk beranda dan setiap studi kasus.
@@ -172,7 +174,7 @@ pnpm dlx shadcn@latest add button
 ## 👤 Kontak & Profil
 
 - **Nama:** Muhammad Hadid Wiransetyo
-- **Peran:** Software Engineer
+- **Peran:** Frontend Engineer
 - **Lokasi:** Semarang, Indonesia
 - **Situs Web:** [hadidwirsty.vercel.app](https://hadidwirsty.vercel.app)
 - **LinkedIn:** [linkedin.com/in/hadidwirsty](https://linkedin.com/in/hadidwirsty)

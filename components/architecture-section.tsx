@@ -128,7 +128,7 @@ export function ArchitectureSection() {
             sectionKey="arsitektur"
             eyebrow="Arsitektur"
             headingId="heading-arsitektur"
-            title="Tiga frontend, dua backend Go."
+            title="Rancangan lima repositori."
             headingClassName="sm:text-4xl lg:text-4xl"
             description={
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">

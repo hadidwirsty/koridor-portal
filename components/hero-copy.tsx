@@ -7,7 +7,7 @@ import { Magnetic } from "@/components/motion/magnetic"
 import { MOTION_DURATION, REVEAL_EASE } from "@/components/motion/motion-config"
 import { RevealHeading } from "@/components/motion/reveal-heading"
 import { buttonVariants } from "@/components/ui/button"
-import type { HeroPhase } from "@/lib/portfolio-data"
+import { CONTACT, type HeroPhase } from "@/lib/portfolio-data"
 import { cn } from "@/lib/utils"
 
 interface HeroCopyProps {
@@ -24,7 +24,7 @@ export function HeroCopy({
   return (
     <div className="max-w-2xl">
       <p className="font-mono text-xs text-zinc-400">
-        Muhammad Hadid Wiransetyo · Software Engineer
+        {CONTACT.name} · {CONTACT.role}
       </p>
       <h1 className="mt-1 text-sm font-medium text-zinc-200 sm:mt-1.5 sm:text-base">
         Koridor: studi kasus sistem transportasi publik.

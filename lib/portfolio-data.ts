@@ -11,8 +11,9 @@ export function getSiteUrl(): string {
 
 export const CONTACT = {
   name: "Muhammad Hadid Wiransetyo",
+  role: "Frontend Engineer",
   headline:
-    "Terbuka untuk peluang kerja Software Engineer dan kolaborasi proyek.",
+    "Posisi utama saya Frontend Engineer. Saya juga terbuka untuk posisi Fullstack Engineer, termasuk peluang di Jakarta.",
   location: "Semarang, Indonesia",
   email: "m.hadid.2001@gmail.com",
   website: "https://hadidwirsty.vercel.app/",
@@ -100,6 +101,9 @@ export interface EvidenceFact {
   spanClass: string
 }
 
+export const KORIDOR_STATUS =
+  "Portal dan simulasi aktif. Backend Armada masih tahap awal. Frontend Armada terpisah serta frontend dan backend Halte masih dirancang."
+
 export const HERO_PHASES: HeroPhase[] = [
   {
     id: "koridor",
@@ -119,10 +123,10 @@ export const HERO_PHASES: HeroPhase[] = [
     step: "02",
     chapter: "Bab 02",
     label: "Geofence Depot",
-    shortLabel: "Geofence 75 m",
+    shortLabel: "Area depot",
     title: "Batasnya tujuh puluh lima meter.",
     description:
-      "Rancangan geofence: masuk radius 75 meter depot memicu kejadian ke antrean RabbitMQ.",
+      "Rancangan geofence: bus yang memasuki area depot memicu pemberitahuan.",
     image: "/hero/videos/phase-02-poster.webp",
     alt: "Ilustrasi 3D bus transit gandeng berhenti di dalam area depot dengan garis geofence biru menyala",
     videoSrc: "/hero/videos/phase-02.mp4",
@@ -147,8 +151,7 @@ export const HERO_PHASES: HeroPhase[] = [
     label: "Arsitektur Lima Repositori",
     shortLabel: "5 Repositori",
     title: "Lima repositori, satu jalur.",
-    description:
-      "Portal frontend aktif; backend Armada tahap awal, repositori Halte belum dibangun.",
+    description: KORIDOR_STATUS,
     image: "/hero/videos/phase-04-poster.webp",
     alt: "Ilustrasi 3D pandangan udara jaringan koridor layang dan simpul transit malam hari dengan bus melaju terpadu",
     videoSrc: "/hero/videos/phase-04.mp4",
@@ -161,13 +164,13 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
     slug: "koridor-armada",
     code: "PROYEK 01",
     name: "Koridor Armada",
-    subtitle: "Dashboard posisi dan riwayat GPS bus",
+    subtitle: "Rancangan dasbor posisi dan riwayat GPS bus",
     role: "Petugas operasional depot",
-    statusLabel: "Dalam pengembangan",
+    statusLabel: "Backend tahap awal",
     isDemoReady: false,
     demoLabel: "Masuk Dashboard",
     demoHref: null,
-    accessNote: "Akses rilis: Operator Simulasi di /login.",
+    accessNote: "Rancangan akses operator di /login. Simulasi tersedia di portal.",
     miniatureImage: "/projects/miniature-armada.webp",
     miniatureAlt:
       "Diorama miniatur 3D isometrik bus transit gandeng biru-putih di atas blok beton bergaris geofence biru",
@@ -177,16 +180,16 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
       "Kartu pratinjau studi kasus Koridor Armada dengan tombol Baca Studi Kasus dan diorama 3D bus transit",
     seoTitle: "Koridor Armada | Studi Kasus Koridor",
     seoDescription:
-      "Studi kasus Koridor Armada (rancangan arsitektur, backend tahap awal): pantauan posisi GPS bus, filter riwayat rentang waktu, dan geofence 75 m dengan Go, MQTT, RabbitMQ, dan React.",
+      "Studi kasus Koridor Armada (rancangan arsitektur, backend tahap awal): pantauan posisi GPS bus, filter riwayat rentang waktu, dan batas area depot dengan Go, MQTT, RabbitMQ, dan React.",
     ogDescription:
-      "Studi kasus Koridor Armada: rancangan pantauan GPS bus dan filter riwayat berbasis Go, MQTT, RabbitMQ, dan React.",
+      "Rancangan pantauan posisi GPS dan riwayat perjalanan bus. Simulasi tersedia di portal. Backend Armada masih tahap awal.",
     highlightMetric: "5 titik GPS",
-    highlightLabel: "rancangan interval kirim 3 detik · radius geofence 75 m",
+    highlightLabel: "Rancangan pemantauan posisi dan batas area depot",
     summary:
       "Rancangan pemantauan posisi terakhir bus dan filter riwayat GPS per rentang waktu.",
-    storyHeadline: "Satu klik filter riwayat dari React sampai PostgreSQL",
+    storyHeadline: "Rancangan filter riwayat perjalanan",
     storyParagraphs: [
-      "Dalam rancangan Dashboard Armada Bus, dua kebutuhan petugas depot dipisah melalui dua endpoint API Go: /buses/:id/position mengambil recorded_at terbesar untuk bus yang dipilih, sedangkan /buses/:id/trail mengambil semua titik dalam rentang waktu secara berurutan. Saat ini backend masih tahap awal (endpoint GET /health berbasis net/http dan helper validasi, posisi terbaru, serta filter rentang in-memory).",
+      "Koridor Armada berawal dari latihan backend. Rancangannya memisahkan posisi terbaru dari riwayat perjalanan. Backend tahap awal mendukung pemeriksaan kesehatan layanan dan pengolahan lokasi dalam memori.",
       "Pada data contoh bus KRD-014 (1 Desember 2026), memilih Rentang 08.00.03 - 08.00.09 menyaring 5 titik menjadi 3 titik yang berakhir pukul 08.00.09 WIB, sementara kartu posisi terakhir tetap menampilkan 08.00.12 WIB karena sampel terbaru berada di luar rentang filter.",
     ],
     workflowTitle: "Rancangan alur pantauan dan filter riwayat GPS",
@@ -195,56 +198,56 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
         step: "1",
         title: "Kirim koordinat simulasi",
         detail:
-          "Rancangan: simulator Go mengirim payload JSON posisi 4 bus setiap 3 detik ke topik MQTT QoS 1 (koridor/armada/{bus_id}/posisi).",
+          "Rancangan: simulator Go mengirim posisi 4 bus setiap 3 detik melalui MQTT.",
       },
       {
         step: "2",
         title: "Validasi, simpan, dan cek geofence",
         detail:
-          "Rancangan: layanan Go/Gin memvalidasi koordinat, menyimpan ke tabel bus_positions di PostgreSQL, lalu menerbitkan zona_depot_masuk ke RabbitMQ saat bus masuk radius 75 m.",
+          "Rancangan: layanan Go memvalidasi posisi, menyimpan riwayat di PostgreSQL, dan mengirim pemberitahuan melalui RabbitMQ saat bus memasuki area depot.",
       },
       {
         step: "3",
         title: "Pisahkan posisi terakhir dan riwayat",
         detail:
-          "Rancangan: frontend React memanggil /buses/:id/position dan /buses/:id/trail secara terpisah agar penyaringan rentang waktu tidak menimpa kartu posisi terakhir bus.",
+          "Rancangan: antarmuka React meminta posisi terbaru dan riwayat secara terpisah agar filter waktu hanya mengubah riwayat.",
       },
     ],
     keySpecs: [
       { label: "Bus contoh", value: "KRD-014 (5 titik)" },
       {
         label: "Rancangan API",
-        value: "GET /buses/:id/position & /buses/:id/trail",
+        value: "Posisi terbaru dan riwayat perjalanan",
       },
       {
         label: "Rancangan IoT",
         value: "Simulator -> Mosquitto -> Go -> PostgreSQL & RabbitMQ",
       },
       {
-        label: "Akses rilis",
-        value: "Operator Simulasi (hanya lihat)",
+        label: "Rancangan akses operator",
+        value: "Operator simulasi (hanya lihat)",
       },
     ],
     layers: [
       {
         layer: "React",
         detail:
-          "Rancangan: mengirim batas waktu detik Unix ke endpoint /buses/:id/trail tanpa menimpa kartu posisi terakhir.",
+          "Rancangan: menyaring riwayat berdasarkan rentang waktu tanpa mengubah kartu posisi terbaru.",
       },
       {
         layer: "Go / Gin",
         detail:
-          "Tahap awal (GET /health & helper lokasi in-memory); rancangan memvalidasi bus_id, start < end, lalu meneruskan parameter query berparameter.",
+          "Tahap awal: pemeriksaan kesehatan layanan dan pengolahan lokasi dalam memori.",
       },
       {
         layer: "PostgreSQL",
         detail:
-          "Rancangan: menyimpan riwayat pada tabel bus_positions dengan indeks bus_id dan recorded_at.",
+          "Rancangan: menyimpan riwayat perjalanan dengan indeks kendaraan dan waktu.",
       },
       {
         layer: "RabbitMQ",
         detail:
-          "Rancangan: menyalurkan kejadian zona_depot_masuk pada exchange koridor.events ke antrean armada.geofence.",
+          "Rancangan: meneruskan pemberitahuan saat bus memasuki area depot.",
       },
     ],
     repos: {
@@ -257,36 +260,36 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
     slug: "koridor-halte",
     code: "PROYEK 02",
     name: "Koridor Halte",
-    subtitle: "Panduan akses halte per pintu masuk",
+    subtitle: "Rancangan panduan akses halte per pintu masuk",
     role: "Penumpang & moderator",
-    statusLabel: "Dalam pengembangan",
+    statusLabel: "Dalam rancangan",
     isDemoReady: false,
     demoLabel: "Cari Halte",
     demoHref: null,
-    accessNote: "Akses rilis: pencarian halte terbuka di /halte.",
+    accessNote: "Rancangan akses pencarian di /halte. Simulasi tersedia di portal.",
     miniatureImage: "/projects/miniature-halte.webp",
     miniatureAlt:
       "Diorama miniatur 3D isometrik halte kaca-baja modern dengan jalur landai tanpa tangga dan lift penumpang",
     modelSrc: "/projects/miniature-halte-v3.glb",
     ogImage: "/og-koridor-halte.jpg",
     ogImageAlt:
-      "Kartu pratinjau studi kasus Koridor Halte dengan tombol Baca Studi Kasus dan diorama 3D halte transit",
+      "Ilustrasi rancangan Koridor Halte dengan diorama 3D halte transit",
     seoTitle: "Koridor Halte | Studi Kasus Koridor",
     seoDescription:
       "Studi kasus Koridor Halte (rancangan arsitektur, repositori belum dibangun): panduan aksesibilitas jalur tanpa tangga dan lift per pintu masuk dengan urutan SQL waktu pengamatan terbaru WIB.",
     ogDescription:
-      "Studi kasus Koridor Halte: panduan jalur tanpa tangga dan lift per pintu sesuai waktu pengamatan terbaru.",
+      "Studi kasus Koridor Halte membahas rancangan status jalur tanpa tangga dan lift per pintu masuk. Simulasi tersedia di portal.",
     highlightMetric: "3 status jelas",
     highlightLabel: "Tersedia, Terganggu, Belum terverifikasi per pintu",
     summary:
-      "Cek status jalur tanpa tangga dan lift per pintu sesuai waktu pengamatan terbaru.",
+      "Rancangan panduan status jalur tanpa tangga dan lift per pintu berdasarkan waktu pengamatan terbaru.",
     storyHeadline:
       "Memisahkan waktu pengamatan dari waktu peninjauan moderator",
     storyParagraphs: [
       "Di Halte Latihan Merpati, gangguan jalur tanpa tangga Pintu Utara diamati pukul 09.00 WIB dan diterima moderator pukul 09.10 WIB. Ketika laporan lama dengan status Tersedia (diamati 08.30 WIB) baru diterima pukul 09.20 WIB, catatan itu masuk ke riwayat observasi.",
-      "API Go menyimpan keputusan moderator dan observasi terbit dalam satu transaksi PostgreSQL. Saat detail halte dimuat ulang, query mengurutkan berdasarkan waktu pengamatan terbaru sehingga kartu publik tetap menampilkan Terganggu (diamati 09.00 WIB).",
+      "Dalam rancangan, API Go akan menyimpan keputusan moderator dan observasi terbit dalam satu transaksi PostgreSQL. Pada simulasi, pengurutan berdasarkan waktu pengamatan membuat kartu publik tetap menampilkan Terganggu (diamati 09.00 WIB).",
     ],
-    workflowTitle: "Alur observasi dan publikasi status halte",
+    workflowTitle: "Rancangan alur observasi dan publikasi status halte",
     workflowSteps: [
       {
         step: "1",
@@ -298,7 +301,7 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
         step: "2",
         title: "Tinjau dalam satu transaksi",
         detail:
-          "API Go menyimpan keputusan moderator dan baris observasi terbit secara atomik di PostgreSQL agar status publik selalu konsisten.",
+          "Dalam rancangan, API Go akan menyimpan keputusan moderator dan observasi terbit dalam satu transaksi PostgreSQL agar status publik tetap konsisten.",
       },
       {
         step: "3",
@@ -322,8 +325,8 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
           "Target WCAG 2.2 AA (keyboard, pembaca layar, kontras); pengujian direncanakan",
       },
       {
-        label: "Akses rilis",
-        value: "Terbuka di /halte; /moderasi di lab lokal",
+        label: "Rancangan akses",
+        value: "Pencarian di /halte dan peninjauan di /moderasi",
       },
     ],
     layers: [
@@ -478,10 +481,10 @@ export const HALTE_FIXTURE_TIMELINE: HalteTimelineStep[] = [
 export const EVIDENCE_FACTS: EvidenceFact[] = [
   {
     tag: "RANCANGAN ALIRAN IOT",
-    metric: "3 dtk · 75 m",
+    metric: "5 titik GPS",
     title: "Rancangan publisher IoT & geofence",
     detail:
-      "Rancangan simulator Go mengirim posisi 4 bus tiap 3 detik ke MQTT QoS 1; radius 75 m memicu kejadian ke RabbitMQ.",
+      "Simulasi menampilkan lima titik GPS. Pengiriman melalui MQTT dan pemberitahuan lewat RabbitMQ masih dirancang.",
     spanClass: "lg:col-span-7",
   },
   {
@@ -504,8 +507,7 @@ export const EVIDENCE_FACTS: EvidenceFact[] = [
     tag: "ARSITEKTUR",
     metric: "5 repositori",
     title: "Frontend & backend Go terpisah",
-    detail:
-      "Portal frontend aktif; backend Armada tahap awal (GET /health & helper in-memory); repositori Halte dan frontend Armada belum dibangun.",
+    detail: KORIDOR_STATUS,
     spanClass: "lg:col-span-7",
   },
 ]
@@ -520,19 +522,19 @@ export const PIPELINE_STEPS = [
     step: "02",
     title: "Mosquitto MQTT",
     detail:
-      "Rancangan: menerima pesan QoS 1 di koridor/armada/{bus_id}/posisi.",
+      "Rancangan: menerima pembaruan posisi bus.",
   },
   {
     step: "03",
     title: "Backend Go / Gin",
     detail:
-      "Tahap awal (GET /health & helper in-memory); rancangan validasi koordinat, simpan ke PostgreSQL, cek radius 75 m.",
+      "Tahap awal: pengolahan lokasi dalam memori. Penyimpanan di PostgreSQL dan pemeriksaan area depot masih dirancang.",
   },
   {
     step: "04",
     title: "RabbitMQ",
     detail:
-      "Rancangan: meneruskan zona_depot_masuk lewat koridor.events ke armada.geofence.",
+      "Rancangan: meneruskan pemberitahuan saat bus memasuki area depot.",
   },
   {
     step: "05",
