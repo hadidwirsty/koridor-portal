@@ -32,11 +32,12 @@ Next.js 16 menghasilkan halaman statis untuk setiap studi kasus saat aplikasi di
 
 ```mermaid
 flowchart TD
-  D["Data lokal"] --> S["Studi kasus"]
-  D --> B["Papan simulasi"]
+  D["Data lokal"] --> P["Beranda"]
+  D --> S["Studi kasus"]
+  P --> B["Papan simulasi"]
   S --> V["Model 3D"]
-  B --> A["Riwayat GPS"]
-  B --> H["Akses halte"]
+  B --> T["Pilih rentang GPS atau laporan halte"]
+  T --> R["Riwayat GPS dan akses halte"]
 ```
 
 - [Papan simulasi](components/simulation-board.tsx) memisahkan rentang riwayat GPS dari posisi terakhir. Garis waktu halte memakai data kondisi yang sudah disiapkan untuk setiap tahap peninjauan.

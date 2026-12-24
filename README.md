@@ -32,11 +32,12 @@ Next.js 16 generates a page for each case study at build time. On the homepage, 
 
 ```mermaid
 flowchart TD
-  D["Local data"] --> S["Case studies"]
-  D --> B["Simulation board"]
+  D["Local data"] --> P["Homepage"]
+  D --> S["Case studies"]
+  P --> B["Simulation board"]
   S --> V["3D models"]
-  B --> A["GPS history"]
-  B --> H["Stop access"]
+  B --> T["Select a GPS range or a stop report"]
+  T --> R["GPS history and stop access"]
 ```
 
 - [Simulation board](components/simulation-board.tsx) keeps the selected GPS range separate from the latest position. The stop timeline uses predefined snapshots for each review step.
