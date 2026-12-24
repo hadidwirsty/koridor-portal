@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Project Guide: Koridor (`portofolio-transportasi-frontend`)
+# Project Guide: Koridor (`koridor-portal`)
 
 ## Overview
 Landing page portofolio sistem transportasi publik (**Koridor**) yang menampilkan dua studi kasus berbasis data simulasi (**Koridor Armada** dan **Koridor Halte**): portal frontend aktif, backend Armada tahap awal, dan repositori Halte belum dibangun.

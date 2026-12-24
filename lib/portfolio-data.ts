@@ -547,7 +547,7 @@ export const PIPELINE_STEPS = [
 export const PORTFOLIO_REPOS = [
   {
     product: "Koridor (Portal Portofolio)",
-    repo: "portofolio-transportasi-frontend",
+    repo: "koridor-portal",
     stack: "Next.js, Tailwind CSS v4, Motion",
     target: "Vercel Hobby",
     access: "Aktif, terbuka untuk publik",

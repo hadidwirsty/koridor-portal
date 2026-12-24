@@ -49,8 +49,8 @@ flowchart TD
 Gunakan Node.js seri 22 mulai versi 22.18 dan pnpm 10 agar pengujian bisa membaca TypeScript secara langsung.
 
 ```sh
-git clone https://github.com/hadidwirsty/portofolio-transportasi-frontend.git
-cd portofolio-transportasi-frontend
+git clone https://github.com/hadidwirsty/koridor-portal.git
+cd koridor-portal
 pnpm install --frozen-lockfile
 pnpm dev
 ```

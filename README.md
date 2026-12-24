@@ -49,8 +49,8 @@ flowchart TD
 Use Node.js 22.18+ (22.x) and pnpm 10 to run the tests with native TypeScript support.
 
 ```sh
-git clone https://github.com/hadidwirsty/portofolio-transportasi-frontend.git
-cd portofolio-transportasi-frontend
+git clone https://github.com/hadidwirsty/koridor-portal.git
+cd koridor-portal
 pnpm install --frozen-lockfile
 pnpm dev
 ```
