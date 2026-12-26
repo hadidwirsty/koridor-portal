@@ -41,7 +41,7 @@ flowchart TD
 ```
 
 - [Papan simulasi](components/simulation-board.tsx) memisahkan rentang riwayat GPS dari posisi terakhir. Garis waktu halte memakai data kondisi yang sudah disiapkan untuk setiap tahap peninjauan.
-- [Halaman studi kasus](app/studi-kasus/%5Bslug%5D/page.tsx) menyandingkan rancangan sistem dengan [penampil 3D interaktif](components/diorama-viewer.tsx). Anda bisa memutar dan memperbesar model bus serta halte.
+- [Halaman studi kasus](app/studi-kasus/%5Bslug%5D/page.tsx) menyandingkan rancangan sistem dengan [penampil 3D interaktif](components/diorama-viewer.tsx). Anda bisa menggeser untuk memutar model bus serta halte 360°.
 - [Beranda](app/page.tsx) memuat empat bab pembuka, simulasi, dan gambaran arsitektur. Tailwind CSS 4 dan Motion mengatur tata letak dan transisi.
 
 ## Menjalankan aplikasi secara lokal
@@ -69,4 +69,4 @@ pnpm start
 
 [Muhammad Hadid Wiransetyo](https://github.com/hadidwirsty) · [Koridor](https://koridor.vercel.app) · [LinkedIn](https://linkedin.com/in/hadidwirsty)
 
-© 2026 Muhammad Hadid Wiransetyo. Seluruh hak cipta dilindungi undang-undang.
+© 2026 Muhammad Hadid Wiransetyo. Dirilis di bawah [Lisensi MIT](LICENSE).

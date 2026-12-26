@@ -129,6 +129,8 @@ export function ProjectSection() {
                   {project.isDemoReady && project.demoHref ? (
                     <a
                       href={project.demoHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={cn(
                         buttonVariants({ variant: "outline", size: "lg" }),
                         "min-h-11 w-full justify-center gap-2 px-4 sm:w-auto"
@@ -136,6 +138,7 @@ export function ProjectSection() {
                     >
                       <span>{project.demoLabel}</span>
                       <ArrowUpRight className="size-4" aria-hidden="true" />
+                      <span className="sr-only"> (buka di tab baru)</span>
                     </a>
                   ) : (
                     <Badge

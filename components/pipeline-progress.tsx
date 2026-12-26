@@ -24,12 +24,15 @@ export function PipelineStats() {
   return (
     <dl className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4 lg:mt-7">
       {PIPELINE_STATS.map((stat) => (
-        <Card key={stat.label} className="rounded-xl px-4 py-3 shadow-none">
+        <Card
+          key={stat.label}
+          className="flex-col-reverse justify-end rounded-xl px-4 py-3 shadow-none"
+        >
+          <dt className="mt-0.5 text-xs text-muted-foreground">{stat.label}</dt>
           <dd className="font-mono text-2xl font-semibold text-foreground">
             <CountUp value={stat.value} />
             {stat.unit}
           </dd>
-          <dt className="mt-0.5 text-xs text-muted-foreground">{stat.label}</dt>
         </Card>
       ))}
     </dl>

@@ -41,7 +41,7 @@ flowchart TD
 ```
 
 - [Simulation board](components/simulation-board.tsx) keeps the selected GPS range separate from the latest position. The stop timeline uses predefined snapshots for each review step.
-- [Case study pages](app/studi-kasus/%5Bslug%5D/page.tsx) pair the proposed architecture with an [interactive 3D viewer](components/diorama-viewer.tsx). Rotate and zoom the bus and stop models.
+- [Case study pages](app/studi-kasus/%5Bslug%5D/page.tsx) pair the proposed architecture with an [interactive 3D viewer](components/diorama-viewer.tsx). Drag to rotate the bus and stop models 360°.
 - [Homepage](app/page.tsx) combines the four opening chapters, simulation and architecture overview. Tailwind CSS 4 and Motion handle layout and transitions.
 
 ## Run locally
@@ -69,4 +69,4 @@ pnpm start
 
 [Muhammad Hadid Wiransetyo](https://github.com/hadidwirsty) · [Koridor](https://koridor.vercel.app) · [LinkedIn](https://linkedin.com/in/hadidwirsty)
 
-© 2026 Muhammad Hadid Wiransetyo. All rights reserved.
+© 2026 Muhammad Hadid Wiransetyo. Released under the [MIT License](LICENSE).

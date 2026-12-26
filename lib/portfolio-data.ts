@@ -168,9 +168,10 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
     role: "Petugas operasional depot",
     statusLabel: "Backend tahap awal",
     isDemoReady: false,
-    demoLabel: "Masuk Dashboard",
+    demoLabel: "Masuk Dasbor",
     demoHref: null,
-    accessNote: "Rancangan akses operator di /login. Simulasi tersedia di portal.",
+    accessNote:
+      "Rancangan akses operator di /login. Simulasi tersedia di portal.",
     miniatureImage: "/projects/miniature-armada.webp",
     miniatureAlt:
       "Diorama miniatur 3D isometrik bus transit gandeng biru-putih di atas blok beton bergaris geofence biru",
@@ -266,7 +267,8 @@ export const PORTFOLIO_PROJECTS: ProjectCaseStudy[] = [
     isDemoReady: false,
     demoLabel: "Cari Halte",
     demoHref: null,
-    accessNote: "Rancangan akses pencarian di /halte. Simulasi tersedia di portal.",
+    accessNote:
+      "Rancangan akses pencarian di /halte. Simulasi tersedia di portal.",
     miniatureImage: "/projects/miniature-halte.webp",
     miniatureAlt:
       "Diorama miniatur 3D isometrik halte kaca-baja modern dengan jalur landai tanpa tangga dan lift penumpang",
@@ -521,8 +523,7 @@ export const PIPELINE_STEPS = [
   {
     step: "02",
     title: "Mosquitto MQTT",
-    detail:
-      "Rancangan: menerima pembaruan posisi bus.",
+    detail: "Rancangan: menerima pembaruan posisi bus.",
   },
   {
     step: "03",
@@ -533,8 +534,7 @@ export const PIPELINE_STEPS = [
   {
     step: "04",
     title: "RabbitMQ",
-    detail:
-      "Rancangan: meneruskan pemberitahuan saat bus memasuki area depot.",
+    detail: "Rancangan: meneruskan pemberitahuan saat bus memasuki area depot.",
   },
   {
     step: "05",

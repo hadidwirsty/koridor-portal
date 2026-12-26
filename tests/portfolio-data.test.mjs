@@ -8,6 +8,10 @@ import {
   ARMADA_FIXTURE_POINTS,
   CONTACT,
   EVIDENCE_FACTS,
+  getProjectBySlug,
+  getRepoUrl,
+  getSiteUrl,
+  HALTE_FIXTURE_TIMELINE,
   HERO_PHASES,
   PIPELINE_STEPS,
   PORTFOLIO_PROJECTS,
@@ -92,7 +96,10 @@ test("Koridor Armada data and pipeline describe a backend exercise without expos
     )
   }
 
-  assert.doesNotMatch(combined, /bus_id|bus_positions|zona_depot|koridor\.events|armada\.geofence|75 m|payload/i)
+  assert.doesNotMatch(
+    combined,
+    /bus_id|bus_positions|zona_depot|koridor\.events|armada\.geofence|75 m|payload/i
+  )
   const depotPhase = HERO_PHASES.find((p) => p.id === "depot")
   assert.equal(depotPhase?.shortLabel, "Area depot")
   assert.ok(depotPhase?.description.includes("area depot"))
@@ -110,6 +117,7 @@ test("Koridor Armada data and pipeline describe a backend exercise without expos
 
 test("Portal claims and repository statuses match verified implementation", () => {
   const readme = readRepoFile("README.md")
+  const readmeId = readRepoFile("README.id.md")
   const agents = readRepoFile("AGENTS.md")
   const portfolioSource = readRepoFile("lib/portfolio-data.ts")
   const blueprints = readRepoFile("components/koridor-blueprints.tsx")
@@ -117,6 +125,7 @@ test("Portal claims and repository statuses match verified implementation", () =
 
   for (const [label, content] of [
     ["README.md", readme],
+    ["README.id.md", readmeId],
     ["AGENTS.md", agents],
     ["lib/portfolio-data.ts", portfolioSource.replace(CONTACT.headline, "")],
   ]) {
@@ -128,7 +137,10 @@ test("Portal claims and repository statuses match verified implementation", () =
   }
 
   assert.equal(CONTACT.role, "Frontend Engineer")
-  assert.match(CONTACT.headline, /Frontend Engineer.*Fullstack Engineer.*Jakarta/)
+  assert.match(
+    CONTACT.headline,
+    /Frontend Engineer.*Fullstack Engineer.*Jakarta/
+  )
 
   const halte = PORTFOLIO_PROJECTS.find((p) => p.id === "halte")
   const halteA11y = halte?.keySpecs.find((s) => s.label === "Aksesibilitas")
@@ -173,10 +185,93 @@ test("Case studies mark designed access routes and expose the active simulation"
   const halte = PORTFOLIO_PROJECTS.find(({ id }) => id === "halte")
   assert.ok(armada && halte)
   assert.match(armada.accessNote, /Rancangan akses operator.*\/login/)
-  assert.match(armada.ogDescription, /simulasi tersedia di portal.*backend Armada masih tahap awal/i)
+  assert.match(
+    armada.ogDescription,
+    /simulasi tersedia di portal.*backend Armada masih tahap awal/i
+  )
   assert.match(halte.accessNote, /Rancangan akses.*\/halte/)
   assert.match(halte.ogDescription, /rancangan.*jalur tanpa tangga/i)
-  assert.ok(PORTFOLIO_PROJECTS.every(({ demoHref, isDemoReady }) => demoHref === null && !isDemoReady))
+  assert.ok(
+    PORTFOLIO_PROJECTS.every(
+      ({ demoHref, isDemoReady }) => demoHref === null && !isDemoReady
+    )
+  )
   const architecture = EVIDENCE_FACTS.find(({ tag }) => tag === "ARSITEKTUR")
-  assert.match(architecture.detail, /Portal dan simulasi aktif.*backend Armada.*tahap awal.*frontend Armada terpisah.*frontend dan backend Halte.*rancang/i)
+  assert.match(
+    architecture.detail,
+    /Portal dan simulasi aktif.*backend Armada.*tahap awal.*frontend Armada terpisah.*frontend dan backend Halte.*rancang/i
+  )
+})
+
+test("Halte fixture timeline keeps 09.00 WIB status when late 08.30 WIB report arrives", () => {
+  assert.deepEqual(
+    HALTE_FIXTURE_TIMELINE.map((step) => step.id),
+    ["initial", "disruption", "late-report"]
+  )
+
+  const [initial, disruption, lateReport] = HALTE_FIXTURE_TIMELINE
+  const north = (step) => step.rows.find((row) => row.door === "Pintu Utara")
+  const south = (step) => step.rows.find((row) => row.door === "Pintu Selatan")
+
+  assert.equal(north(initial)?.status, "Tersedia")
+  assert.equal(north(initial)?.observedAt, "08.00 WIB")
+  assert.equal(north(disruption)?.status, "Terganggu")
+  assert.equal(north(disruption)?.observedAt, "09.00 WIB")
+  assert.equal(north(lateReport)?.status, "Terganggu")
+  assert.equal(north(lateReport)?.observedAt, "09.00 WIB")
+  assert.match(lateReport.summary, /08\.30 WIB.*09\.20 WIB.*09\.00 WIB/)
+
+  for (const step of HALTE_FIXTURE_TIMELINE) {
+    assert.equal(south(step)?.status, "Belum terverifikasi")
+  }
+})
+
+test("URL helpers, slug lookup, and referenced public assets stay valid", () => {
+  assert.equal(
+    getRepoUrl("koridor-portal"),
+    "https://github.com/hadidwirsty/koridor-portal"
+  )
+  assert.equal(getProjectBySlug("koridor-armada")?.id, "armada")
+  assert.equal(getProjectBySlug("koridor-halte")?.id, "halte")
+  assert.equal(getProjectBySlug("tidak-ada"), undefined)
+
+  const previousSiteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  try {
+    delete process.env.NEXT_PUBLIC_SITE_URL
+    assert.equal(getSiteUrl(), "http://localhost:3000")
+
+    process.env.NEXT_PUBLIC_SITE_URL = "   "
+    assert.equal(getSiteUrl(), "http://localhost:3000")
+
+    process.env.NEXT_PUBLIC_SITE_URL = "https://koridor.vercel.app///"
+    assert.equal(getSiteUrl(), "https://koridor.vercel.app")
+  } finally {
+    if (previousSiteUrl === undefined) {
+      delete process.env.NEXT_PUBLIC_SITE_URL
+    } else {
+      process.env.NEXT_PUBLIC_SITE_URL = previousSiteUrl
+    }
+  }
+
+  const publicAssets = [
+    "/og-koridor.jpg",
+    ...HERO_PHASES.flatMap((phase) => [phase.image, phase.videoSrc]),
+    ...PORTFOLIO_PROJECTS.flatMap((project) => [
+      project.miniatureImage,
+      project.modelSrc,
+      project.ogImage,
+    ]),
+  ].filter(Boolean)
+
+  for (const assetPath of publicAssets) {
+    const filePath = path.join(
+      ROOT_DIR,
+      "public",
+      assetPath.replace(/^\/+/, "")
+    )
+    assert.ok(
+      fs.existsSync(filePath),
+      `referenced public asset must exist: ${assetPath}`
+    )
+  }
 })

@@ -89,21 +89,6 @@ const jsonLd = {
         "@id": `${siteUrl}/#person`,
       },
     },
-    {
-      "@type": "WebPage",
-      "@id": `${siteUrl}/#webpage`,
-      url: siteUrl,
-      name: siteTitle,
-      description: siteDescription,
-      inLanguage: "id-ID",
-      isPartOf: {
-        "@id": `${siteUrl}/#website`,
-      },
-      author: {
-        "@id": `${siteUrl}/#person`,
-      },
-      primaryImageOfPage: `${siteUrl}/og-koridor.jpg`,
-    },
   ],
 }
 

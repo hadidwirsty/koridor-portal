@@ -18,27 +18,55 @@ export function DioramaViewer({
   modelSrc,
   alt,
 }: DioramaViewerProps) {
+  const containerRef = React.useRef<HTMLDivElement>(null)
   const shouldReduceMotion = useReducedMotion() ?? false
   const [isModelReady, setIsModelReady] = React.useState(false)
   const [isRotationPaused, setIsRotationPaused] = React.useState(false)
 
   React.useEffect(() => {
-    if (!modelSrc) return
+    if (!modelSrc || isModelReady) return
     let active = true
-    import("@google/model-viewer")
-      .then(() => {
-        if (active) setIsModelReady(true)
-      })
-      .catch(() => {
-        // Fallback tetap menampilkan poster WebP
-      })
+
+    const loadModel = () => {
+      import("@google/model-viewer")
+        .then(() => {
+          if (active) setIsModelReady(true)
+        })
+        .catch(() => {
+          // Fallback tetap menampilkan poster WebP
+        })
+    }
+
+    const node = containerRef.current
+    if (!node || typeof IntersectionObserver === "undefined") {
+      loadModel()
+      return () => {
+        active = false
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect()
+          loadModel()
+        }
+      },
+      { rootMargin: "300px" }
+    )
+
+    observer.observe(node)
     return () => {
       active = false
+      observer.disconnect()
     }
-  }, [modelSrc])
+  }, [modelSrc, isModelReady])
 
   return (
-    <div className="relative mt-4 overflow-hidden rounded-xl border border-border/80 bg-zinc-950 px-3 py-3 sm:px-4 sm:py-3.5">
+    <div
+      ref={containerRef}
+      className="relative mt-4 overflow-hidden rounded-xl border border-border/80 bg-zinc-950 px-3 py-3 sm:px-4 sm:py-3.5"
+    >
       {/* Sorotan biru kobalt halus */}
       <div
         aria-hidden="true"
